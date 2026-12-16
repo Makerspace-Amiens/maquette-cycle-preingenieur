@@ -1,0 +1,58 @@
+# Fiche RNCP40930, titre d'ingénieur UniLaSalle, spécialité Systèmes numériques et Énergétique :
+# https://www.francecompetences.fr/recherche/rncp/40930/
+# Blocs et compétences auxquels se rattachent les micro-compétences de ue3.yml et bandeau_ia.yml.
+# Le code d'une compétence se lit « bloc-rang » : BC01-C3 est la troisième compétence du bloc BC01.
+
+- code: BC01
+  optionnel: false
+  titre: Analyser, concevoir, développer et optimiser des systèmes industriels et numériques interconnectés
+  competences:
+    - Analyser, modéliser et résoudre des problèmes complexes
+    - Évaluer et optimiser des systèmes automatisés
+    - Concevoir des solutions combinant automatisme, cybersécurité et outils numériques (jumeau numérique, IIoT)
+    - Avoir une vision interdisciplinaire, intégrer l’énergie et déployer de nouvelles technologies
+
+- code: BC02
+  optionnel: false
+  titre: Gérer et optimiser l’efficacité énergétique des infrastructures intelligentes
+  competences:
+    - Risques et cycle de vie des infrastructures
+    - Solutions de transition énergétique et numérique
+    - Facteurs économiques et environnementaux
+    - Outils d’optimisation énergétique (bâtiments, smart grids)
+
+- code: BC03
+  optionnel: false
+  titre: Gérer des projets technologiques, innover et piloter la transformation numérique
+  competences:
+    - Piloter des projets complexes, communiquer et conduire le changement
+    - Intelligence économique et compétitivité
+    - Stratégie d’innovation et transformation numérique
+    - Veille technologique, entrepreneuriat, nouveaux produits
+
+- code: BC04
+  optionnel: false
+  titre: Assurer la direction opérationnelle d’une entité ou d’un projet industriel ou de service, en contexte local ou international
+  competences:
+    - Pilotage opérationnel (client, coûts, qualité, délais)
+    - Évaluer et réduire l’impact environnemental, agir en responsabilité (RSE)
+    - Management d’équipes, santé et sécurité au travail
+    - Amélioration continue des processus
+
+- code: BC05
+  optionnel: true
+  titre: Concevoir, optimiser et sécuriser les systèmes numériques et énergétiques pour améliorer la performance et la résilience des infrastructures
+  competences:
+    - Développer des infrastructures intelligentes interopérables
+    - Adopter une approche systémique et modéliser
+    - Assurer la cybersécurité des systèmes industriels et énergétiques
+    - Analyser des données pour optimiser la consommation
+
+- code: BC06
+  optionnel: true
+  titre: Optimiser la performance énergétique et développer des solutions de transition écologique et mobilité durable
+  competences:
+    - Enjeux énergétiques et numériques, évolutions réglementaires
+    - Évaluer la consommation et trouver des leviers d’optimisation
+    - Électromobilité et énergies renouvelables
+    - Décarbonation et écoconception

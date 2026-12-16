@@ -1,0 +1,110 @@
+---
+---
+{%- comment -%}
+Page d'accueil en une page, reprise de demarche-competences (_layouts/home.html) :
+bandeau, chiffres, principe, entrées du site, à propos. Les textes viennent du front matter
+de index.md, les chiffres de _data/ ; le corps de index.md forme la section « Le principe ».
+{%- endcomment -%}
+{%- assign bandeau = site.data.images | where: "id", page.hero_image_id | first -%}
+<!DOCTYPE html>
+<html lang="{{ page.lang | default: site.lang }}" class="{% if site.fixed_navbar %}has-navbar-fixed-{{ site.fixed_navbar }}{% endif %}{% if site.force_theme %} theme-{{ site.force_theme }}{% endif %}"{% if site.force_theme %} data-theme="{{ site.force_theme }}"{% endif %}>
+  {% include head.html %}
+  <body>
+    {% include header.html %}
+
+    <main>
+    <!-- ═══════════════════════════════════════════════════════ BANDEAU -->
+    <section class="home-hero">
+      {%- if bandeau.fichier != "" %}
+      <div class="home-hero-media" style="background-image:url('{{ bandeau.fichier | relative_url }}')" role="img" aria-label="{{ bandeau.alt }}">
+        <div class="home-hero-overlay"></div>
+      </div>
+      {%- else %}
+      <div class="home-hero-media home-hero-media--a-venir" data-emplacement="{{ bandeau.id }}">
+        <span class="image-a-venir-titre">Photo à venir</span>
+        <span class="image-a-venir-texte">{{ bandeau.attendu }}</span>
+      </div>
+      {%- endif %}
+      <div class="home-hero-body">
+        <div class="container">
+          <div class="home-hero-grid home-hero-grid--texte">
+            <div class="home-hero-text">
+              <span class="home-hero-badge">{{ page.surtitre }}</span>
+              <h1 class="home-hero-title">{{ page.title }}</h1>
+              <p class="home-hero-sub">{{ page.resume }}</p>
+              <div class="home-hero-actions">
+                {%- for action in page.actions %}
+                <a href="{{ action.lien | relative_url }}" class="button is-medium {% if forloop.first %}home-btn-primary{% else %}home-btn-ghost{% endif %}">{{ action.texte }}</a>
+                {%- endfor %}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════ CHIFFRES -->
+    <section class="home-stats-bar">
+      <div class="container">
+        <div class="home-stats-grid">
+          {%- for chiffre in page.chiffres %}
+          <div class="home-stat">
+            <div class="home-stat-value">{{ site.data.programme.comptes[chiffre.compte] | default: chiffre.valeur }}</div>
+            <div class="home-stat-label">{{ chiffre.libelle }}</div>
+          </div>
+          {%- endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════ PRINCIPE -->
+    <section class="home-section">
+      <div class="container">
+        <div class="home-section-header">
+          <h2 class="home-section-title">Le principe</h2>
+        </div>
+        <div class="content home-texte">
+          {{ content }}
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════ ENTRÉES -->
+    <section class="home-section">
+      <div class="container">
+        <div class="home-section-header">
+          <h2 class="home-section-title">Par où commencer ?</h2>
+        </div>
+        <div class="columns is-multiline home-feature-grid">
+          {%- for entree in page.entrees %}
+          <div class="column is-6-tablet is-5-desktop">
+            <a href="{{ entree.lien | relative_url }}" class="home-feature-card">
+              <div class="home-feature-icon">{{ forloop.index }}</div>
+              <h3 class="home-feature-title">{{ entree.titre }}</h3>
+              <p class="home-feature-desc">{{ entree.texte }}</p>
+              <span class="home-feature-link">{{ entree.action }} →</span>
+            </a>
+          </div>
+          {%- endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════ À PROPOS -->
+    <section class="home-cta-band" id="a-propos">
+      <div class="container">
+        <div class="home-cta-content">
+          <h2 class="home-cta-title">À propos de ce site</h2>
+          {%- for paragraphe in page.a_propos %}
+          <p class="home-cta-sub">{{ paragraphe | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
+          {%- endfor %}
+          <p class="home-cta-statut">Version {{ page.version }} · {% if page.valide_le %}validée le {{ page.valide_le | date: "%d/%m/%Y" }}{% else %}document de travail, non validé{% endif %}</p>
+        </div>
+      </div>
+    </section>
+    </main>
+
+    {% include footer.html %}
+    <script src="{{ '/assets/js/navigation.js' | relative_url }}"></script>
+  </body>
+</html>

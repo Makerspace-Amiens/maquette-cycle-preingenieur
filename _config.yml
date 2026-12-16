@@ -1,0 +1,52 @@
+title: Maquette du cycle pré-ingénieur
+description: Les modules, les micro-compétences et leur rattachement au référentiel et à la fiche RNCP
+theme: bulma-clean-theme
+lang: fr
+permalink: pretty
+# Mode clair forcé, comme demarche-competences : sans lui, Bulma 1.x suit le thème sombre du système.
+force_theme: light
+fixed_navbar: top
+
+# Site de projet GitHub Pages. L'url exacte est à relever dans Settings > Pages.
+baseurl: /maquette-cycle-preingenieur
+url: ""
+
+# Référencement : réglage unique. Tant qu'il vaut true, chaque page porte
+# <meta name="robots" content="noindex, nofollow"> et le build ne produit ni
+# sitemap, ni flux, ni robots.txt, ni balises SEO ou Open Graph
+# (voir _includes/head.html et _plugins/referencement.rb).
+# Le jour de l'ouverture au public, passer à false : chaque page doit alors porter sa date de
+# validation, et chaque photo ses droits.
+noindex: true
+
+defaults:
+  - scope: { path: "" }
+    values: { layout: reference }
+
+kramdown:
+  math_engine: null
+
+sass:
+  sourcemap: never
+  silence_deprecations:
+    - import
+    - if-function
+    - global-builtin
+
+# Fichiers de travail : jamais publiés
+exclude:
+  - contexte.md
+  - contexte.local.md
+  - README.md
+  - scripts/
+  - Gemfile
+  - Gemfile.lock
+  - Makefile
+  - vendor/
+  - node_modules/
+  - .markdownlint.json
+  - .markdownlintignore
+  # Documents sources déposés à la racine (maquette Excel, Word, PDF) : jamais publiés tels quels
+  - "*.pdf"
+  - "*.docx"
+  - "*.xlsx"

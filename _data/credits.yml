@@ -1,0 +1,34 @@
+# Crédits : une entrée par image, police, icône ou bibliothèque intégrée au site
+# Aucune ressource n'entre dans le dépôt sans son entrée.
+#
+# - fichier: chemin dans le dépôt
+#   auteur: auteur ou ayant droit
+#   source: adresse d'origine
+#   licence: licence exacte (domaine public, CC0, CC BY, CC BY-SA, MIT…)
+#   ajoute_le: AAAA-MM-JJ
+#   texte_alternatif: description en français (images uniquement)
+
+- fichier: thème bulma-clean-theme 1.3.1 (gem)
+  auteur: chrisrhymes (C. S. Rhymes) et contributeurs
+  source: https://github.com/chrisrhymes/bulma-clean-theme
+  licence: MIT
+  ajoute_le: 2026-12-16
+
+- fichier: assets/img/logo.svg
+  auteur: UniLaSalle
+  source: logo de l'école
+  licence: tous droits réservés, utilisé par l'école pour ses propres publications
+  ajoute_le: 2026-12-16
+  texte_alternatif: UniLaSalle Amiens
+
+- fichier: assets/fonts/inter-latin-*.woff2
+  auteur: The Inter Project Authors
+  source: https://www.npmjs.com/package/@fontsource/inter/v/5.3.0
+  licence: SIL Open Font License 1.1 (assets/fonts/Inter-OFL.txt)
+  ajoute_le: 2026-12-16
+
+- fichier: assets/fonts/jetbrains-mono-latin-*.woff2
+  auteur: The JetBrains Mono Project Authors
+  source: https://www.npmjs.com/package/@fontsource/jetbrains-mono/v/5.3.0
+  licence: SIL Open Font License 1.1 (assets/fonts/JetBrainsMono-OFL.txt)
+  ajoute_le: 2026-12-16

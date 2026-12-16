@@ -1,0 +1,32 @@
+{%- comment -%}
+Même barre que demarche-competences (_includes/header.html).
+Une section n'apparaît que si sa page d'accueil est publiée : une page en
+`published: false` n'est pas lue par Jekyll, donc absente de site.pages.
+{%- endcomment -%}
+<nav class="navbar is-primary{% if site.fixed_navbar %} is-fixed-{{ site.fixed_navbar }}{% endif %}" aria-label="Navigation principale">
+    <div class="container">
+        <div class="navbar-brand">
+            <a href="{{ '/' | relative_url }}" class="navbar-item" title="{{ site.title }} : accueil">
+                <img src="{{ '/assets/img/logo.svg' | relative_url }}" alt="UniLaSalle Amiens" style="height:36px;width:auto;display:block;">
+            </a>
+            <a role="button" class="navbar-burger burger" aria-label="Ouvrir le menu" aria-expanded="false" data-target="menu-principal">
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+            </a>
+        </div>
+        <div class="navbar-menu" id="menu-principal">
+            <div class="navbar-start">
+                {%- for section in site.data.navigation %}
+                    {%- assign accueil_section = site.pages | where: "url", section.lien | first %}
+                    {%- if accueil_section %}
+                    <a href="{{ section.lien | relative_url }}"
+                       class="navbar-item{% if page.url contains section.lien %} is-active{% endif %}">
+                        {{- section.nom -}}
+                    </a>
+                    {%- endif %}
+                {%- endfor %}
+            </div>
+        </div>
+    </div>
+</nav>

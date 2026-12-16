@@ -1,0 +1,15 @@
+<p class="page-statut">
+    {%- if page.published == false %}
+    Brouillon, non validé
+    {%- elsif page.valide_le %}
+    Version {{ page.version }} · validée le {{ page.valide_le | date: "%d/%m/%Y" }}
+    {%- else %}
+    Version {{ page.version }} · document de travail, non validé
+    {%- endif %}
+</p>
+{%- comment -%}
+`en_cours` (front matter) : bandeau qui signale qu'un travail est activement en cours sur la page.
+{%- endcomment -%}
+{%- if page.en_cours %}
+<p class="page-en-cours"><strong>Travail en cours.</strong> {{ page.en_cours }}</p>
+{%- endif %}

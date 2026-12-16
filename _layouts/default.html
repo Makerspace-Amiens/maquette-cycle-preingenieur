@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="{{ page.lang | default: site.lang }}" class="{% if site.fixed_navbar %}has-navbar-fixed-{{ site.fixed_navbar }}{% endif %}{% if site.force_theme %} theme-{{ site.force_theme }}{% endif %}"{% if site.force_theme %} data-theme="{{ site.force_theme }}"{% endif %}>
+    {% include head.html %}
+    <body>
+        {% include header.html %}
+        {%- unless page.hide_hero %}
+        {% include hero.html %}
+        {%- endunless %}
+        <main class="section">
+            <div class="container">
+                {{ content }}
+            </div>
+        </main>
+        {% include footer.html %}
+        <script src="{{ '/assets/js/navigation.js' | relative_url }}"></script>
+        <script src="{{ '/assets/js/details-ancre.js' | relative_url }}"></script>
+    </body>
+</html>

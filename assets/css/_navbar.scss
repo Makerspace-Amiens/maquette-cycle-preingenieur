@@ -1,0 +1,247 @@
+// =============================================================================
+// _navbar.scss — Navbar blanche à la place du rouge Bulma is-primary
+// !important nécessaire pour écraser les règles couleur générées par Bulma
+// =============================================================================
+
+.navbar.is-primary {
+  background-color: var(--navbar-bg) !important;
+  border-bottom: 1px solid var(--border);
+  box-shadow: none;
+
+  .navbar-brand {
+    > .navbar-item,
+    > a.navbar-item {
+      color: var(--fg) !important;
+      font-weight: 600;
+
+      &:hover,
+      &:focus,
+      &:active {
+        background-color: transparent !important;
+        color: var(--fg) !important;
+      }
+    }
+  }
+
+  .navbar-burger {
+    color: var(--fg-muted) !important;
+
+    span { background-color: var(--fg-muted) !important; }
+
+    &:hover {
+      background-color: var(--bg-subtle) !important;
+      color: var(--fg) !important;
+
+      span { background-color: var(--fg) !important; }
+    }
+
+    &.is-active span { background-color: var(--fg) !important; }
+  }
+
+  .navbar-start > .navbar-item,
+  .navbar-end > .navbar-item {
+    color: var(--fg-strong) !important;
+    font-size: 0.875rem;
+    font-weight: 500;
+
+    &:hover,
+    &:focus,
+    &:active {
+      background-color: var(--bg-subtle) !important;
+      color: var(--fg) !important;
+    }
+
+    &.is-active {
+      background-color: transparent !important;
+      color: $primary !important;
+      font-weight: 600;
+    }
+  }
+
+  .navbar-start .navbar-link,
+  .navbar-end .navbar-link {
+    color: var(--fg-strong) !important;
+    font-size: 0.875rem;
+    font-weight: 500;
+    background-color: transparent !important;
+
+    &::after { border-color: var(--fg-muted) !important; }
+
+    &:hover,
+    &:focus,
+    &:active {
+      background-color: var(--bg-subtle) !important;
+      color: var(--fg) !important;
+    }
+  }
+
+  .navbar-item.has-dropdown {
+    &:focus .navbar-link,
+    &:hover .navbar-link,
+    &:active .navbar-link,
+    &.is-active .navbar-link,
+    &:focus-within .navbar-link {
+      background-color: var(--bg-subtle) !important;
+      color: var(--fg) !important;
+    }
+  }
+
+  .navbar-dropdown {
+    border-radius: $radius-large;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.12), 0 2px 4px -1px rgba(0, 0, 0, 0.07);
+    padding: 0.25rem;
+    background-color: var(--card-bg) !important;
+    top: 100%;
+    position: absolute;
+
+    // Pont invisible pour maintenir le hover lors du passage vers le dropdown
+    &::before {
+      content: '';
+      position: absolute;
+      top: -8px;
+      left: 0;
+      right: 0;
+      height: 8px;
+    }
+
+    .navbar-item {
+      border-radius: $radius;
+      background-color: var(--card-bg) !important;
+      color: var(--fg-strong) !important;
+      font-size: 0.875rem;
+      font-weight: 400;
+      padding: 0.4rem 0.75rem;
+
+      &:hover,
+      &:focus,
+      &:active {
+        background-color: var(--bg-subtle) !important;
+        color: var(--fg) !important;
+      }
+
+      &.is-active {
+        background-color: var(--bg-subtle) !important;
+        color: $primary !important;
+        font-weight: 500;
+      }
+    }
+
+    .navbar-divider {
+      background-color: var(--border);
+      margin: 0.25rem 0;
+    }
+  }
+}
+
+@include touch {
+  .navbar.is-primary {
+    .navbar-menu {
+      background-color: var(--navbar-bg) !important;
+      border-top: 1px solid var(--border);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+      padding: 0.5rem;
+
+      .navbar-item {
+        border-radius: $radius;
+        background-color: var(--navbar-bg) !important;
+        color: var(--fg-strong) !important;
+        font-size: 0.875rem;
+        font-weight: 500;
+
+        &:hover,
+        &:active {
+          background-color: var(--bg-subtle) !important;
+          color: var(--fg) !important;
+        }
+
+        &.is-active {
+          background-color: transparent !important;
+          color: $primary !important;
+        }
+      }
+
+      .navbar-link {
+        color: var(--fg-strong) !important;
+
+        &::after { border-color: var(--fg-muted) !important; }
+      }
+    }
+  }
+}
+
+// ── Recherche globale (navbar) ──────────────────────────────────────────────
+
+#site-search {
+  position: relative;
+  padding: 0.5rem 0.75rem !important;
+
+  .control {
+    width: 12rem;
+  }
+
+  .input {
+    border-radius: $radius-rounded;
+    background-color: $white;
+    box-shadow: none;
+  }
+}
+
+.site-search-results {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0.75rem;
+  right: 0.75rem;
+  margin-top: 0.5rem;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: $radius-large;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.12), 0 2px 4px -1px rgba(0, 0, 0, 0.07);
+  max-height: 70vh;
+  overflow-y: auto;
+  z-index: 40;
+}
+
+#site-search.is-active .site-search-results {
+  display: block;
+}
+
+.site-search-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: $radius;
+  text-decoration: none !important;
+
+  &:hover,
+  &.is-active {
+    background-color: var(--bg-subtle);
+  }
+}
+
+.site-search-item-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--fg-strong);
+}
+
+.site-search-item-subtitle {
+  font-size: 0.75rem;
+  color: var(--fg-muted);
+}
+
+.site-search-empty {
+  padding: 0.75rem;
+  font-size: 0.8125rem;
+  color: var(--fg-muted);
+}
+
+@include touch {
+  #site-search {
+    .control {
+      width: 100%;
+    }
+  }
+}

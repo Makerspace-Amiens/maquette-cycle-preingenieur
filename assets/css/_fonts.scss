@@ -1,0 +1,25 @@
+// =============================================================================
+// _fonts.scss — Polices servies depuis le dépôt (aucun appel à Google Fonts)
+// Inter et JetBrains Mono, licence SIL OFL 1.1 (assets/fonts/*-OFL.txt),
+// sous-ensemble latin des paquets @fontsource 5.3.0.
+// Remplace les deux @import Google Fonts de app.scss dans makerspace-doc.
+// =============================================================================
+
+@mixin police($famille, $fichier, $graisse, $style: normal) {
+  @font-face {
+    font-family: $famille;
+    font-style: $style;
+    font-weight: $graisse;
+    font-display: swap;
+    src: url("../fonts/#{$fichier}.woff2") format("woff2");
+  }
+}
+
+@include police("Inter", "inter-latin-400-normal", 400);
+@include police("Inter", "inter-latin-400-italic", 400, italic);
+@include police("Inter", "inter-latin-500-normal", 500);
+@include police("Inter", "inter-latin-600-normal", 600);
+@include police("Inter", "inter-latin-700-normal", 700);
+@include police("Inter", "inter-latin-800-normal", 800);
+@include police("JetBrains Mono", "jetbrains-mono-latin-400-normal", 400);
+@include police("JetBrains Mono", "jetbrains-mono-latin-500-normal", 500);

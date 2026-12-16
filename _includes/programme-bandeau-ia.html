@@ -1,0 +1,21 @@
+{%- comment -%}
+Parcours de formation IA (_data/bandeau_ia.yml) : vues, puis définitions affichées sous le tableau.
+{%- endcomment -%}
+{% include programme-vues.html colonnes=site.data.bandeau_ia.annees colonnes_nom="Année" colonnes_toutes="Toutes les années" filtre="u" filtre_nom="Repris dans l'UE3" exemple="Où voit-on… RGPD ?" competences_nom="Compétences attendues et modules" %}
+<section class="prog-regles" id="prog-regles" hidden>
+    <h2>Comment lire le parcours</h2>
+    <dl>
+        <dt>Fil rouge</dt>
+        <dd>Un sujet suivi de l'I1 à l'I5. Les cinq fils rouges sont les lignes de la carte. Un module peut en servir plusieurs ; il est placé sur le principal.</dd>
+        <dt>Niveau N1 (I1-I2)</dt>
+        <dd>Appliquer, de façon guidée.</dd>
+        <dt>Niveau N2 (I3)</dt>
+        <dd>Mettre en œuvre, en autonomie sur un système.</dd>
+        <dt>Niveau N3 (I4-I5)</dt>
+        <dd>Maîtriser, en situation opérationnelle.</dd>
+        <dt>Micro-compétence</dt>
+        <dd>Ce que l'étudiant sait faire à la fin d'un module. Elle est acquise ou non, au vu de son critère de réussite. En I1 et I2, elles sont reprises de l'UE3 quand le module y figure.</dd>
+        <dt>Projet de l'année</dt>
+        <dd>L'étudiant y réutilise ses acquis et les démontre par un livrable.</dd>
+    </dl>
+</section>

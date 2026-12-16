@@ -1,0 +1,155 @@
+// =============================================================================
+// _pages.scss — Éléments propres à ce site : statut, accueil, emplacements d'images
+// Repris de demarche-competences, limité à ce qui sert ici. Pages UE3 et Bandeau IA : _programme.scss.
+// =============================================================================
+
+// ── Mise en page : pied de page en bas de l'écran, même sur une page courte ──
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+
+  > main { flex: 1 0 auto; }
+}
+
+// ── Statut de validation (sous le bandeau) ──────────────────────────────────
+
+.page-statut {
+  font-size: 0.8125rem;
+  color: $grey;
+  margin-bottom: 1.5rem;
+}
+
+.hero-surtitre {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $primary;
+  margin-bottom: 0.75rem;
+}
+
+// ── Accueil : ajustements du layout home de makerspace-doc ─────────────────
+
+// Sans l'animation 3D de doc, le texte du bandeau s'aligne à gauche (grille inversée chez doc : flex-end = gauche)
+.home-hero-grid--texte { justify-content: flex-end; }
+
+.home-section-header--suite { margin-top: 3.5rem; }
+
+.home-texte {
+  max-width: 48rem;
+  margin: 0 auto;
+}
+
+// Numéro à la place de l'icône Font Awesome de doc
+.home-feature-icon {
+  font-weight: 800;
+  font-size: 1.125rem;
+  color: $primary;
+}
+
+.home-cta-sub a {
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.home-cta-statut {
+  font-size: 0.8125rem;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.footer-credits {
+  margin-top: 1.5rem;
+  font-size: 0.8125rem;
+
+  a { text-decoration: underline; }
+}
+
+// ── Emplacements d'images (_includes/image.html, _data/images.yml) ─────────
+
+.image-projet {
+  margin: 1.5rem 0;
+
+  img {
+    display: block;
+    width: 100%;
+    border-radius: $radius-large;
+  }
+
+  figcaption {
+    font-size: 0.8125rem;
+    color: $grey;
+    margin-top: 0.5rem;
+  }
+}
+
+// Cadre provisoire : volontairement neutre et hachuré, pour ne pas passer pour une vraie image
+.image-a-venir-cadre,
+.home-hero-media--a-venir {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  text-align: center;
+  padding: 1.5rem;
+  background: repeating-linear-gradient(-45deg, $grey-lightest 0 12px, #ececee 12px 24px);
+  color: $grey;
+}
+
+.image-a-venir-cadre {
+  aspect-ratio: 4 / 3;
+  border: 1px dashed $border-hover;
+  border-radius: $radius-large;
+}
+
+.image-a-venir-titre {
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.image-a-venir-texte {
+  font-size: 0.875rem;
+  max-width: 28rem;
+}
+
+.home-gallery-item .image-projet { margin: 0; }
+.home-gallery-item .image-a-venir-cadre { border: none; border-radius: 0; }
+
+// Bandeau d'accueil sans photo : fond sombre hachuré, mention en bas à droite
+.home-hero-media--a-venir {
+  background: repeating-linear-gradient(-45deg, #18181b 0 14px, #1f1f23 14px 28px);
+  color: rgba(255, 255, 255, 0.45);
+  align-items: flex-end;
+  justify-content: flex-end;
+  transform: none;
+}
+
+// Bandeau avec photo : voile sombre sur toute la surface (classe .hero-darken de doc)
+.hero.has-bg-image .hero-darken { pointer-events: none; }
+.hero.has-bg-image .hero-surtitre { color: #ffffff; opacity: 0.85; }
+
+// Bandeau « Travail en cours » (_includes/statut-page.html, `en_cours`)
+.content .page-en-cours,
+.page-en-cours {
+  margin: 0 0 1.5rem;
+  padding: 0.75rem 1rem;
+  border-left: 4px solid #b45309;
+  border-radius: $radius;
+  background: #fef3c7;
+  color: $grey-darker;
+  font-size: 0.9375rem;
+}
+
+// Tableau plus large que l'écran (page Crédits sur téléphone) : il défile dans son cadre
+@media screen and (max-width: $tablet - 1px) {
+  .doc-content .content table {
+    display: block;
+    overflow-x: auto;
+  }
+}

@@ -1,0 +1,17 @@
+# Réglages propres au poste : ne jamais versionner
+contexte.local.md
+
+# Build et dépendances locales
+_site/
+.sass-cache/
+.jekyll-cache/
+.jekyll-metadata
+.bundle/
+/vendor/
+Gemfile.lock
+.DS_Store
+
+# Documents sources déposés à la racine (non publiés tels quels)
+/*.pdf
+/*.docx
+/*.xlsx

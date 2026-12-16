@@ -1,0 +1,24 @@
+---
+layout: null
+---
+/* Polices servies depuis le dépôt (remplace les imports Google Fonts de makerspace-doc) */
+@import "fonts";
+
+/* Design tokens & variables Bulma (doit précéder @import "main") */
+@import "tokens";
+
+/* Thème bulma-clean-theme, sans import de police distante (_sass/_main.scss) */
+@import "main";
+
+/* Surcharges visuelles, reprises telles quelles de makerspace-doc */
+@import "typography";
+@import "navbar";
+@import "hero";
+@import "documentation";
+@import "syntax";
+@import "utilities";
+@import "home";
+
+/* Éléments propres à ce site */
+@import "pages";
+@import "programme";

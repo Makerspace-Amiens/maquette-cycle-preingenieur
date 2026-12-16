@@ -1,0 +1,21 @@
+<footer class="footer">
+    <div class="container">
+        <div class="columns is-multiline">
+            {%- for section in site.data.navigation %}
+                {%- assign accueil_section = site.pages | where: "url", section.lien | first %}
+                {%- if accueil_section %}
+                <div class="column has-text-centered">
+                    <a href="{{ section.lien | relative_url }}" class="link">{{ section.nom }}</a>
+                </div>
+                {%- endif %}
+            {%- endfor %}
+        </div>
+        {%- assign page_credits = site.pages | where: "url", "/credits/" | first %}
+        {%- if page_credits %}
+        <p class="footer-credits has-text-centered">
+            Les ressources graphiques et logicielles utilisées par le site sont listées dans la page
+            <a href="{{ '/credits/' | relative_url }}">Crédits</a>.
+        </p>
+        {%- endif %}
+    </div>
+</footer>

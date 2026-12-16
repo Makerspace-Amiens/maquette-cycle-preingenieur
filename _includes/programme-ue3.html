@@ -1,0 +1,19 @@
+{%- comment -%}
+UE3 Informatique, données et IA (_data/ue3.yml) : vues, puis définitions affichées sous le tableau.
+{%- endcomment -%}
+{% include programme-vues.html colonnes=site.data.ue3.semestres colonnes_nom="Semestre" colonnes_toutes="Tous les semestres" filtre="n" filtre_nom="Nouveaux modules" exemple="Où voit-on… SQL, Git ?" competences_nom="Compétences élémentaires et modules" %}
+<section class="prog-regles" id="prog-regles" hidden>
+    <h2>Fonctionnement par compétences</h2>
+    <dl>
+        <dt>Micro-compétence</dt>
+        <dd>Ce que l'étudiant sait faire à la fin d'un module. Elle est acquise ou non, au vu de son critère de réussite.</dd>
+        <dt>Module</dt>
+        <dd>Réunit 6 à 11 micro-compétences autour d'une trace concrète : dépôt, TP noté, oral. Une même trace en valide plusieurs.</dd>
+        <dt>Compétence élémentaire</dt>
+        <dd>Chaque micro-compétence est rattachée à une compétence élémentaire du référentiel.</dd>
+        <dt>Compétence</dt>
+        <dd>Mobilisée, évaluée et validée dans le projet d'ingénierie (UE4). L'UE3 porte surtout CP4 Analyser et CP6 Programmer.</dd>
+        <dt>Ressources et IA</dt>
+        <dd>Dans tous les modules, l'étudiant explique ce qu'il a repris (bibliothèque, code d'un tiers, production d'une IA), le vérifie et en indique la provenance.</dd>
+    </dl>
+</section>

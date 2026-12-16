@@ -1,0 +1,26 @@
+{%- comment -%}
+Bandeau de titre, repris de demarche-competences (_includes/hero.html).
+Sous-titre : `subtitle`, sinon le résumé de la page.
+Photo facultative : `hero_image_id` (emplacement de _data/images.yml), affichée assombrie
+comme sur doc ; sans photo, fond gris clair.
+{%- endcomment -%}
+{%- assign photo = nil %}
+{%- if page.hero_image_id %}{% assign photo = site.data.images | where: "id", page.hero_image_id | first %}{% endif %}
+{%- assign avec_photo = false %}
+{%- if photo and photo.fichier != "" %}{% assign avec_photo = true %}{% endif %}
+<section
+    class="hero {{ page.hero_height | default: 'is-small' }} is-bold is-primary{% if avec_photo %} has-bg-image{% endif %}"
+    {%- if avec_photo %}
+    style="background: url('{{ photo.fichier | relative_url }}') no-repeat center 30%; background-size: cover;"
+    role="img" aria-label="{{ photo.alt }}"
+    {%- endif %}
+>
+    {%- if avec_photo %}<div class="hero-darken"></div>{% endif %}
+    <div class="hero-body">
+        <div class="container">
+            {%- if page.surtitre %}<p class="hero-surtitre">{{ page.surtitre }}</p>{% endif %}
+            <h1 class="title is-2">{{ page.title }}</h1>
+            <p class="subtitle is-4">{{ page.subtitle | default: page.resume }}</p>
+        </div>
+    </div>
+</section>

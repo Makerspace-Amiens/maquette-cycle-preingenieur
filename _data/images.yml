@@ -1,0 +1,26 @@
+# Emplacements d'images du site : seul endroit où une photo est déclarée.
+# Tant que `fichier` est vide, un cadre « Photo à venir » s'affiche à sa place.
+#
+# Pour ajouter une photo (origine et droits vérifiés au préalable) :
+#   fichier : chemin dans assets/img/projets/, métadonnées retirées
+#   alt : texte alternatif en français, qui dit ce que montre la photo
+#   auteur, licence, ajoute_le : crédit affiché sur la page Crédits
+#   accord : true si chaque personne reconnaissable a donné son accord écrit, ou si la photo n'en montre aucune
+#   droits : « acquis » une fois les droits de diffusion publique obtenus, sinon « provisoire ».
+#   source : page d'origine d'une photo sous licence libre, citée avec le crédit (facultatif).
+#   Le build refuse de passer le site en public (noindex: false) tant qu'une photo est provisoire
+#   ou sans accord (_plugins/referencement.rb).
+#
+# `attendu` décrit la photo recherchée ; il n'est affiché que sur le cadre provisoire.
+
+# Même photo, mêmes droits que « pourquoi-bandeau » sur demarche-competences.
+- id: bandeau
+  emplacement: Accueil, UE3 et Bandeau IA, bandeau
+  attendu: Une équipe de quatre étudiants au travail autour de leurs ordinateurs.
+  fichier: /assets/img/projets/pourquoi-bandeau.jpg
+  alt: "Une équipe de quatre étudiants au travail autour de leurs ordinateurs."
+  auteur: "Reportage UniLaSalle du 10 septembre 2025, photo 082 (photographe à préciser)"
+  licence: "Droits de diffusion à confirmer, usage interne provisoire"
+  accord: false
+  droits: provisoire
+  ajoute_le: 2026-12-16

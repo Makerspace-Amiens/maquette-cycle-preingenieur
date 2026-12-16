@@ -1,0 +1,6 @@
+# Sections du site, dans l'ordre du menu.
+# Une section n'apparaît dans le menu que si la page `lien` est publiée.
+- nom: Bandeau IA
+  lien: /bandeau-ia/
+- nom: UE3
+  lien: /ue3/

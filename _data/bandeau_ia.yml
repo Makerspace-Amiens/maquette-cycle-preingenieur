@@ -1,0 +1,1571 @@
+# Parcours de formation IA, de l'I1 à l'I5 : contenu de la page /bandeau-ia/ (les vues et les totaux en
+# sont déduits). Modules et heures : document « Parcours bandeau IA ». Micro-compétences et critères :
+# PROPOSITION à valider.
+#
+# fils     : fils rouges, lignes de la carte. `attendues` : compétence visée à chaque niveau.
+# annees   : colonnes. `niveau` : N1 en I1-I2, N2 en I3, N3 en I4-I5.
+# modules :
+#   fil, annee : place dans la carte
+#   court      : libellé des tuiles ; &shy; indique où couper le mot s'il manque de place
+#   heures     : un nombre, ou [minimum, maximum]
+#   heures_libelle : remplace le nombre d'heures affiché (heures partagées avec un autre module)
+#   ue3        : modules de l'UE3 qui portent ce contenu
+#   micro      : micro-compétences, de deux sortes
+#     reprise  : code d'une micro-compétence de ue3.yml, qui fournit texte, critère et RNCP
+#     texte, critere, rncp : micro-compétence propre au parcours IA
+#     attendue : compétence attendue (code du fil et niveau)
+#     excellence : true si elle dépasse le socle attendu de tous
+#
+# Le build s'arrête si un code est inconnu ou en double (_plugins/programme.rb).
+
+fils:
+  - code: TC1
+    nom: Confiance et conformité
+    competence: Garantir un système d’IA digne de confiance
+    perimetre: Réglementation, éthique, sécurité et sobriété
+    attendues:
+      N1: "Utiliser l’IA de façon critique : vérifier, sourcer et protéger les données"
+      N2: Identifier les exigences éthiques, réglementaires et de sécurité d’un système d’IA
+      N3: Démontrer qu’un système d’IA est fiable, explicable, sûr, conforme, équitable et sobre
+
+  - code: TC2
+    nom: Données métiers
+    competence: Valoriser les données métiers
+    perimetre: Collecter, stocker, analyser et exploiter les données
+    attendues:
+      N1: Structurer des données pour en tirer une première analyse
+      N2: Exploiter les données d’un système connecté pour éclairer une décision technique
+      N3: Concevoir une architecture de données adaptée aux flux d’une infrastructure
+
+  - code: TC3
+    nom: Modèles et IA générative
+    competence: Comprendre et évaluer des modèles
+    perimetre: Mathématiques, apprentissage automatique et IA générative
+    attendues:
+      N1: Choisir, entraîner et valider un modèle simple en justifiant ses performances
+      N2: Adapter un modèle existant aux contraintes d’un problème industriel réel
+      N3: Évaluer et fiabiliser un modèle ; intégrer des LLM dans un système
+
+  - code: TC4
+    nom: Pilotage et valeur
+    competence: Piloter un projet et évaluer sa valeur
+    perimetre: Pertinence, spécification, valeur et pilotage
+    attendues:
+      N1: Situer l’apport et les limites de l’IA dans un projet d’ingénierie
+      N2: Traduire un besoin métier en exigences techniques pour une solution intelligente
+      N3: Spécifier, arbitrer (faire ou acheter) et conduire un projet IA jusqu’à sa mise en service
+
+  - code: S1
+    nom: Systèmes embarqués et connectés
+    competence: Intégrer l’IA dans des systèmes industriels, embarqués et connectés
+    perimetre: Programmation, déploiement et maintien en production
+    attendues:
+      N1: Programmer un système embarqué qui acquiert, traite et transmet des données
+      N2: Embarquer un modèle sur un objet autonome sous contraintes d’énergie et de latence
+      N3: Industrialiser une solution d’IA, de son déploiement à son maintien en production
+
+annees:
+  - code: I1
+    niveau: N1
+    titre: Utiliser avec un regard critique
+    objectif: comprendre et utiliser les outils d’IA générative avec un regard critique.
+    projet: Catapulte, robot Otto
+    livrable: Rapport indiquant comment l’IA a été utilisée et vérifiée
+
+  - code: I2
+    niveau: N1
+    titre: Manipuler des données
+    objectif: manipuler des données et les utiliser avec des modèles simples.
+    projet: Machine qui dessine, chaudière connectée
+    livrable: Comparaison de modèles avec mesures et validation croisée
+
+  - code: I3
+    niveau: N2
+    titre: Appliquer à des cas réels
+    objectif: appliquer des modèles plus complexes à des cas réels.
+    projet: Robotique autonome et objet connecté avec reconnaissance de forme
+    livrable: Mesures de latence et de consommation sur l’objet
+
+  - code: I4
+    niveau: N3
+    titre: Fiabiliser et intégrer
+    objectif: fiabiliser un modèle et l’intégrer dans un système.
+    projet: Reconnaissance d’événements dans des flux de données, avec une IA locale
+    livrable: Fiche modèle, analyse d’explicabilité, tests de robustesse
+
+  - code: I5
+    niveau: N3
+    titre: Prescrire et piloter
+    objectif: prescrire et piloter un projet d’IA.
+    projet: Analyses transversales avec l’IA
+    livrable: Cahier des charges, analyse de risques AI Act, bilan énergétique
+
+modules:
+  - code: B101
+    annee: I1
+    fil: TC1
+    nom: Usage de l’informatique et hygiène informatique
+    court: Hygiène informatique
+    heures: 6
+    objectif: Se servir proprement et sans risque de ses outils numériques.
+    ue3: [M11]
+    contenus:
+      - Word et Excel
+      - Mots de passe
+      - Bon usage des outils numériques
+    evalue_sur: Poste configuré et court test pratique
+    micro:
+      - code: B101.1
+        reprise: M11.1  # Organiser les fichiers d’un projet
+        attendue: TC2-N1
+      - code: B101.2
+        reprise: M11.2  # Protéger ses comptes
+        attendue: TC1-N1
+      - code: B101.3
+        reprise: M11.3  # Installer et configurer un environnement de développement en suivant une documentation
+        attendue: TC2-N1
+      - code: B101.4
+        reprise: M11.7  # Tenir les mots de passe, clés et données personnelles hors d’un dépôt partagé
+        attendue: TC1-N1
+
+  - code: B102
+    annee: I1
+    fil: TC2
+    nom: Programmation Python et algorithmique simple
+    court: Python et algorith&shy;mique
+    heures: 20
+    objectif: Transformer un problème en programme simple, et savoir l’expliquer.
+    prerequis: [B101]
+    ue3: [M12, M21]
+    contenus:
+      - Fonctions et procédures
+      - Tableaux
+      - Files
+    evalue_sur: Contrôle sur machine et mini-projet
+    micro:
+      - code: B102.1
+        reprise: M12.1  # Décomposer un problème en étapes et l’écrire en pseudo-code ou en organigramme
+        attendue: TC2-N1
+      - code: B102.2
+        reprise: M12.3  # Traduire une règle en conditions et en boucles
+        attendue: TC2-N1
+      - code: B102.3
+        reprise: M12.4  # Découper un programme en fonctions avec paramètres et valeur de retour
+        attendue: TC2-N1
+      - code: B102.4
+        reprise: M12.5  # Parcourir et modifier un tableau
+        attendue: TC2-N1
+      - code: B102.5
+        reprise: M12.6  # Tester un programme sur des cas normaux, limites et erronés, puis le corriger
+        attendue: TC2-N1
+      - code: B102.6
+        reprise: M21.2  # Choisir une structure de données adaptée
+        attendue: TC2-N1
+      - code: B102.7
+        reprise: M21.3  # Lire et écrire des données dans des fichiers texte, CSV et JSON
+        attendue: TC2-N1
+      - code: B102.8
+        reprise: M21.10  # Se servir d’un assistant de code sans perdre la maîtrise
+        attendue: TC1-N1
+
+  - code: B103
+    annee: I1
+    fil: TC3
+    nom: Probabilités et statistiques
+    court: Probabi&shy;lités et statis&shy;tiques
+    heures: [6, 9]
+    objectif: Décrire le hasard avec des lois simples et résumer des données.
+    contenus:
+      - Lois usuelles, discrètes et continues
+      - Introduction aux statistiques
+    evalue_sur: Contrôle écrit et simulation commentée
+    micro:
+      - code: B103.1
+        texte: Modéliser une situation aléatoire simple par une loi usuelle
+        critere: Le choix entre loi discrète et loi continue est justifié.
+        attendue: TC3-N1
+        rncp: [BC01-C1, BC05-C2]
+      - code: B103.2
+        texte: Calculer et interpréter une probabilité, une espérance et une variance
+        critere: Le résultat est traduit en une phrase compréhensible.
+        attendue: TC3-N1
+        rncp: [BC01-C1, BC05-C2]
+      - code: B103.3
+        texte: "Résumer un échantillon : moyenne, médiane, dispersion, graphique"
+        critere: L’effet d’une valeur extrême est commenté.
+        attendue: TC3-N1
+        rncp: [BC01-C1]
+      - code: B103.4
+        texte: Simuler une expérience aléatoire et la comparer à la théorie
+        critere: L’écart diminue quand le nombre d’essais augmente.
+        attendue: TC3-N1
+        rncp: [BC01-C1, BC05-C2]
+
+  - code: B104
+    annee: I1
+    fil: TC1
+    nom: Introduction à l’IA et charte d’usage des assistants IA
+    court: Intro&shy;duction à l’IA et charte
+    heures: 6
+    objectif: Savoir quand utiliser une IA, comment vérifier sa réponse et comment le déclarer.
+    ue3: [M14]
+    contenus:
+      - Définitions, panorama des outils, usages industriels
+      - Prompting, raisonnement par étapes, apprentissage par l’exemple
+      - Hallucinations, vérification, confidentialité
+      - Assistants de code, intégrité académique, citation
+    evalue_sur: Fiche d’usage de l’IA jointe à un rapport de projet
+    micro:
+      - code: B104.1
+        reprise: M14.1  # Décider si une tâche peut être confiée à une IA, selon l’enjeu, la charte et les données (déléguer)
+        attendue: TC4-N1
+      - code: B104.2
+        reprise: M14.2  # Formuler une demande précise
+        attendue: TC1-N1
+      - code: B104.3
+        reprise: M14.3  # Repérer une erreur ou une hallucination et la vérifier par une source ou un test (discerner)
+        attendue: TC1-N1
+      - code: B104.4
+        reprise: M14.4  # Déclarer son usage de l’IA
+        attendue: TC1-N1
+      - code: B104.5
+        reprise: M14.5  # Identifier les données à ne pas transmettre à un service d’IA
+        attendue: TC1-N1
+      - code: B104.6
+        reprise: M14.6  # Expliquer simplement ce que fait un modèle génératif et pourquoi il peut se tromper
+        attendue: TC4-N1
+      - code: B104.7
+        reprise: M14.7  # Reprendre un code proposé par une IA
+        attendue: TC1-N1
+
+  - code: B105
+    annee: I1
+    fil: S1
+    nom: Programmation C orientée embarqué
+    court: C embarqué
+    heures: 20
+    objectif: "Faire réagir une carte : lire un capteur, commander un moteur, trouver l’erreur."
+    ue3: [M13]
+    contenus:
+      - Bases du C
+      - Contraintes de mémoire
+      - Temps réel
+    evalue_sur: TP noté sur carte
+    micro:
+      - code: B105.1
+        reprise: M13.1  # Compiler, téléverser et exécuter un programme C sur une carte, en exploitant les messages d’erreur
+        attendue: S1-N1
+      - code: B105.2
+        reprise: M13.2  # Choisir des types et des constantes adaptés aux contraintes de mémoire
+        attendue: S1-N1
+      - code: B105.3
+        reprise: M13.3  # Lire et commander des entrées et sorties numériques, analogiques et PWM
+        attendue: S1-N1
+      - code: B105.4
+        reprise: M13.4  # Relier un programme à son schéma de câblage
+        attendue: S1-N1
+      - code: B105.5
+        reprise: M13.5  # Gérer le temps sans bloquer le programme
+        attendue: S1-N1
+      - code: B105.6
+        reprise: M13.6  # Structurer un programme en fonctions et en fichiers, avec une bibliothèque fournie
+        attendue: S1-N1
+      - code: B105.7
+        reprise: M13.7  # Suivre des variables par la liaison série pour localiser une erreur
+        attendue: S1-N1
+
+  - code: B106
+    annee: I1
+    fil: S1
+    nom: Environnement de travail et Git
+    court: Environ&shy;nement et Git
+    heures: 6
+    objectif: Travailler avec les outils d’un développeur et garder la trace de son travail.
+    prerequis: [B101]
+    ue3: [M11]
+    contenus:
+      - Linux et ligne de commande
+      - Environnements Python
+      - Introduction à Git
+      - Projet d’application
+    evalue_sur: Dépôt Git d’un projet
+    micro:
+      - code: B106.1
+        reprise: M11.4  # Se déplacer dans une arborescence et manipuler des fichiers en ligne de commande sous Linux
+        attendue: S1-N1
+      - code: B106.2
+        reprise: M11.5  # Versionner son travail
+        attendue: S1-N1
+      - code: B106.3
+        reprise: M11.6  # Rédiger un README en Markdown qui permet à un tiers de reprendre le projet
+        attendue: S1-N1
+      - code: B106.4
+        reprise: M21.4  # Choisir et installer une bibliothèque dans un environnement virtuel, après avoir vérifié sa documentation, sa licence et ses limites
+        attendue: S1-N1
+
+  - code: B201
+    annee: I2
+    fil: TC3
+    nom: Algèbre linéaire et introduction à Matlab
+    court: Algèbre linéaire
+    heures: 60
+    heures_libelle: 60 h avec les statistiques
+    objectif: Calculer avec des matrices et comprendre ce qu’elles transforment.
+    contenus:
+      - Vecteurs, matrices, produits matriciels
+      - Diagonalisation et décomposition de matrices
+      - Espaces vectoriels
+      - Matlab
+    evalue_sur: Contrôle écrit et TP Matlab
+    micro:
+      - code: B201.1
+        texte: Calculer avec des vecteurs et des matrices, à la main et avec Matlab
+        critere: Les dimensions sont vérifiées avant le calcul.
+        attendue: TC3-N1
+        rncp: [BC01-C1]
+      - code: B201.2
+        texte: Résoudre un système linéaire et discuter l’existence de solutions
+        critere: Le cas sans solution unique est reconnu.
+        attendue: TC3-N1
+        rncp: [BC01-C1]
+      - code: B201.3
+        texte: Interpréter une matrice comme une transformation
+        critere: L’effet sur quelques vecteurs est dessiné.
+        attendue: TC3-N1
+        rncp: [BC01-C1, BC05-C2]
+      - code: B201.4
+        texte: Diagonaliser une matrice et interpréter valeurs et vecteurs propres
+        critere: Le résultat est vérifié par le calcul.
+        attendue: TC3-N1
+        rncp: [BC01-C1, BC05-C2]
+      - code: B201.5
+        texte: Relier décomposition de matrice et réduction de données
+        critere: Une image ou un tableau est reconstitué avec moins de données, et l’erreur est mesurée.
+        attendue: TC3-N1
+        rncp: [BC01-C1, BC05-C2]
+
+  - code: B202
+    annee: I2
+    fil: TC3
+    nom: Statistiques inférentielles pour l’apprentissage
+    court: Statis&shy;tiques inféren&shy;tielles
+    heures: 0
+    heures_libelle: dans les 60 h d’algèbre
+    objectif: Tirer d’un échantillon une conclusion prudente et chiffrée.
+    prerequis: [B103]
+    contenus:
+      - Estimation
+      - Tests
+      - Corrélation
+      - Incertitude
+    evalue_sur: Étude de cas sur données réelles
+    micro:
+      - code: B202.1
+        texte: Estimer une grandeur et donner un intervalle de confiance
+        critere: L’intervalle est interprété sans contresens.
+        attendue: TC3-N1
+        rncp: [BC01-C1, BC05-C2]
+      - code: B202.2
+        texte: Choisir et conduire un test statistique simple
+        critere: Les hypothèses sont écrites avant le calcul.
+        attendue: TC3-N1
+        rncp: [BC01-C1, BC05-C2]
+      - code: B202.3
+        texte: Mesurer une corrélation et en discuter la portée
+        critere: Aucune causalité n’est affirmée sans argument.
+        attendue: TC3-N1
+        rncp: [BC01-C1, BC05-C2]
+      - code: B202.4
+        texte: Exprimer l’incertitude d’un résultat
+        critere: Le nombre de chiffres donnés est cohérent avec l’incertitude.
+        attendue: TC3-N1
+        rncp: [BC01-C1, BC05-C2]
+      - code: B202.5
+        texte: Vérifier qu’un écart entre deux modèles n’est pas dû au hasard
+        critere: La conclusion tient compte de la taille de l’échantillon.
+        attendue: TC3-N1
+        rncp: [BC01-C1, BC05-C2]
+
+  - code: B203
+    annee: I2
+    fil: TC2
+    nom: Bases de données relationnelles et SQL
+    court: SQL
+    heures: 12
+    objectif: Ranger des mesures dans une base et y retrouver une réponse.
+    prerequis: [B102]
+    ue3: [M32]
+    contenus:
+      - Modélisation
+      - Requêtes, jointures, agrégation
+      - Stockage de séries de mesures
+    evalue_sur: Base de mesures et requêtes commentées
+    micro:
+      - code: B203.1
+        reprise: M32.1  # Traduire un besoin en schéma de données
+        attendue: TC2-N1
+      - code: B203.2
+        reprise: M32.2  # Créer des tables avec types, clés primaires et clés étrangères
+        attendue: TC2-N1
+      - code: B203.3
+        reprise: M32.3  # Enregistrer une série de mesures horodatées
+        attendue: TC2-N1
+      - code: B203.4
+        reprise: M32.4  # Interroger une base
+        attendue: TC2-N1
+      - code: B203.5
+        reprise: M32.5  # Répondre à une question par une agrégation et commenter le résultat
+        attendue: TC2-N1
+      - code: B203.6
+        reprise: M32.6  # Interroger la base depuis Python avec des requêtes paramétrées
+        attendue: TC2-N1
+      - code: B203.7
+        reprise: M32.7  # Limiter les données personnelles stockées et leur durée de conservation
+        attendue: TC1-N1
+
+  - code: B204
+    annee: I2
+    fil: TC2
+    nom: Analyse, modélisation et visualisation des données
+    court: Analyse de données
+    heures: 16
+    objectif: Passer d’un fichier brut à un graphique juste et lisible.
+    prerequis: [B102, B203]
+    ue3: [M33]
+    contenus:
+      - NumPy, pandas ou polars, Matplotlib
+      - Nettoyage
+      - Normalisation
+    evalue_sur: Carnet Python reproductible
+    micro:
+      - code: B204.1
+        reprise: M33.1  # Manipuler des tableaux NumPy sans boucle explicite
+        attendue: TC2-N1
+      - code: B204.2
+        reprise: M33.2  # Charger un jeu de données et en dresser l’état
+        attendue: TC2-N1
+      - code: B204.3
+        reprise: M33.3  # Nettoyer un jeu de données et consigner ses choix
+        attendue: TC2-N1
+      - code: B204.4
+        reprise: M33.4  # Transformer des données
+        attendue: TC2-N1
+      - code: B204.5
+        reprise: M33.5  # Choisir et tracer un graphique adapté au message
+        attendue: TC2-N1
+      - code: B204.6
+        reprise: M33.6  # Interpréter moyenne, dispersion et corrélation sans conclure à tort à une causalité
+        attendue: TC2-N1
+      - code: B204.7
+        reprise: M33.7  # Enchaîner lecture, nettoyage, calcul et graphique dans un traitement reproductible
+        attendue: TC2-N1
+      - code: B204.8
+        reprise: M33.8  # Contrôler une analyse produite avec l’aide d’une IA
+        attendue: TC1-N1
+
+  - code: B205
+    annee: I2
+    fil: TC3
+    nom: Apprentissage supervisé classique
+    court: Appren&shy;tissage supervisé
+    heures: 16
+    heures_libelle: 16 h avec le calcul différentiel
+    objectif: Entraîner un premier modèle et savoir ce qu’il vaut.
+    prerequis: [B202, B204, B206]
+    ue3: [M41]
+    contenus:
+      - Régression linéaire et logistique
+      - Surapprentissage, biais-variance, régularisation
+      - Précision, rappel, matrice de confusion
+      - k plus proches voisins, arbres
+    evalue_sur: Carnet d’entraînement et fiche de modèle
+    micro:
+      - code: B205.1
+        reprise: M41.1  # Reconnaître un problème de régression ou de classification, et un cas où l’apprentissage automatique est inutile
+        attendue: TC4-N1
+      - code: B205.2
+        reprise: M41.2  # Séparer les données d’apprentissage et de test, et expliquer pourquoi
+        attendue: TC3-N1
+      - code: B205.3
+        reprise: M41.3  # Entraîner un modèle linéaire ou logistique avec les outils fournis
+        attendue: TC3-N1
+      - code: B205.4
+        reprise: M41.5  # Calculer et lire des mesures de performance
+        attendue: TC3-N1
+      - code: B205.5
+        reprise: M41.6  # Comparer un modèle à une référence simple, selon la démarche fournie
+        attendue: TC3-N1
+      - code: B205.6
+        reprise: M41.7  # Repérer un surapprentissage et décrire l’effet de la régularisation
+        attendue: TC3-N1
+      - code: B205.7
+        reprise: M41.8  # Rédiger une fiche de modèle
+        attendue: TC3-N1
+      - code: B205.8
+        reprise: M41.9  # Choisir et régler seul un modèle parmi plusieurs familles, par validation croisée
+        attendue: TC3-N1
+
+  - code: B206
+    annee: I2
+    fil: TC3
+    nom: Calcul différentiel et optimisation
+    court: Calcul différentiel
+    heures: 0
+    heures_libelle: dans les 16 h du supervisé
+    objectif: Comprendre comment un modèle apprend en réduisant son erreur.
+    contenus:
+      - Gradient
+      - Fonction de coût
+      - Descente de gradient
+      - Minimisation sous contraintes simples
+    evalue_sur: Programme de descente de gradient commenté
+    micro:
+      - code: B206.1
+        texte: Calculer un gradient et l’interpréter comme la direction de plus forte pente
+        critere: Le gradient est tracé sur des lignes de niveau.
+        attendue: TC3-N1
+        rncp: [BC01-C1, BC05-C2]
+      - code: B206.2
+        texte: Écrire la fonction de coût d’un problème
+        critere: Chaque terme est relié à ce que l’on veut pénaliser.
+        attendue: TC3-N1
+        rncp: [BC01-C1, BC05-C2]
+      - code: B206.3
+        reprise: M41.4  # Expliquer la fonction de coût et la descente de gradient sur un exemple à une variable
+        attendue: TC3-N1
+      - code: B206.4
+        texte: Programmer une descente de gradient et régler son pas
+        critere: La convergence est montrée sur une courbe.
+        attendue: TC3-N1
+        rncp: [BC01-C1, BC05-C2]
+      - code: B206.5
+        texte: Minimiser une fonction sous une contrainte simple
+        critere: La solution est vérifiée graphiquement ou par le calcul.
+        attendue: TC3-N1
+        rncp: [BC01-C1, BC05-C2]
+
+  - code: B207
+    annee: I2
+    fil: S1
+    nom: Développement web client
+    court: Web client
+    heures: 12
+    objectif: Piloter et surveiller un système depuis une page web.
+    prerequis: [B102]
+    ue3: [M34]
+    contenus:
+      - HTML
+      - CSS
+      - JavaScript
+    evalue_sur: Page de suivi ou de commande
+    micro:
+      - code: B207.1
+        reprise: M34.1  # Structurer une page en HTML sémantique et accessible
+        attendue: S1-N1
+      - code: B207.2
+        reprise: M34.2  # Mettre en forme une page qui s’adapte au téléphone et à l’ordinateur
+        attendue: S1-N1
+      - code: B207.3
+        reprise: M34.3  # Réagir à une action de l’utilisateur en JavaScript
+        attendue: S1-N1
+      - code: B207.4
+        reprise: M34.4  # Récupérer des données JSON et les afficher
+        attendue: S1-N1
+      - code: B207.5
+        reprise: M34.5  # Commander un objet connecté depuis une page et gérer la perte de liaison
+        attendue: S1-N1
+      - code: B207.6
+        reprise: M34.6  # Déboguer une page avec les outils du navigateur
+        attendue: S1-N1
+
+  - code: B208
+    annee: I2
+    fil: S1
+    nom: Algorithmique avancée
+    court: Algorith&shy;mique avancée
+    heures: 16
+    objectif: Choisir un algorithme pour son coût, et faire trouver son chemin à un robot.
+    prerequis: [B102]
+    ue3: [M42]
+    contenus:
+      - Parcours de graphes
+      - Tris
+      - Complexité
+    evalue_sur: Contrôle sur machine
+    micro:
+      - code: B208.1
+        reprise: M42.1  # Estimer la complexité d’un algorithme ou d’une structure de données et la confronter à un temps mesuré
+        attendue: S1-N1
+      - code: B208.2
+        reprise: M42.2  # Programmer et comparer deux algorithmes de tri
+        attendue: S1-N1
+      - code: B208.3
+        reprise: M42.3  # Écrire une fonction récursive et en garantir l’arrêt
+        attendue: S1-N1
+      - code: B208.4
+        reprise: M42.4  # Modéliser une situation par un graphe
+        attendue: S1-N1
+      - code: B208.5
+        reprise: M42.5  # Parcourir un graphe en largeur et en profondeur
+        attendue: S1-N1
+      - code: B208.6
+        reprise: M42.6  # Calculer un plus court chemin avec un algorithme connu
+        attendue: S1-N1
+      - code: B208.7
+        reprise: M42.7  # Couvrir un algorithme par des tests unitaires, cas limites compris
+        attendue: S1-N1
+
+  - code: B209
+    annee: I2
+    fil: S1
+    nom: Programmation objet embarqué
+    court: Program&shy;mation objet embarqué
+    heures: 20
+    objectif: Structurer un programme embarqué et utiliser des classes C++.
+    prerequis: [B105]
+    ue3: [M31]
+    contenus:
+      - Apprentissage du C++
+    evalue_sur: Bibliothèque documentée, utilisée dans un projet
+    micro:
+      - code: B209.1
+        reprise: M31.3  # Organiser un projet C en modules aux interfaces claires
+        attendue: S1-N1
+      - code: B209.2
+        reprise: M31.5  # Piloter des moteurs pas à pas de façon coordonnée, sans bloquer le programme
+        attendue: S1-N1
+      - code: B209.3
+        reprise: M31.6  # Tester un module isolément avant de l’intégrer
+        attendue: S1-N1
+      - code: B209.4
+        reprise: M31.7  # Documenter une bibliothèque pour qu’une autre équipe la réutilise, sources et licences comprises
+        attendue: S1-N1
+      - code: B209.5
+        reprise: M31.8  # Lire une bibliothèque C++ existante et utiliser ses classes
+        attendue: S1-N1
+      - code: B209.6
+        reprise: M31.9  # Écrire une classe C++ simple qui représente un composant
+        attendue: S1-N1
+
+  - code: B301
+    annee: I3
+    fil: TC1
+    nom: Principes généraux de sécurité
+    court: Principes de sécurité
+    heures: 8
+    objectif: Savoir ce qu’un système doit protéger, et comment.
+    prerequis: [B101, B106]
+    contenus:
+      - Sécurité des systèmes
+      - Sécurité des réseaux
+    evalue_sur: Étude de sécurité d’un système connecté
+    micro:
+      - code: B301.1
+        texte: Identifier ce qu’un système doit protéger et les menaces qui le visent
+        critere: Chaque élément à protéger est relié à une menace crédible.
+        attendue: TC1-N2
+        rncp: [BC01-C3, BC05-C3]
+      - code: B301.2
+        texte: "Repérer les points d’entrée d’un système connecté : réseau, comptes, mises à jour, capteurs"
+        critere: Le schéma du système indique chaque point d’entrée et sa protection.
+        attendue: TC1-N2
+        rncp: [BC01-C3, BC05-C3]
+      - code: B301.3
+        texte: "Appliquer les mesures de base : moindre privilège, cloisonnement, chiffrement, sauvegarde"
+        critere: Une configuration fournie est corrigée et chaque correction est justifiée.
+        attendue: TC1-N2
+        rncp: [BC01-C3, BC05-C3]
+      - code: B301.4
+        texte: "Réagir à un incident simple : isoler, conserver les traces, alerter, rétablir"
+        critere: Le scénario d’incident est traité dans le bon ordre.
+        attendue: TC1-N2
+        rncp: [BC01-C3, BC05-C3]
+
+  - code: B302
+    annee: I3
+    fil: TC1
+    nom: Réglementation, éthique et gouvernance de l’IA
+    court: Réglemen&shy;tation et éthique
+    heures: 6
+    objectif: Reconnaître les règles et les responsabilités attachées à un système d’IA.
+    prerequis: [B104]
+    contenus:
+      - RGPD
+      - AI Act
+      - Biais des données
+      - Impact social
+    evalue_sur: Analyse d’un cas, à l’écrit ou en débat
+    micro:
+      - code: B302.1
+        texte: Vérifier qu’un traitement de données personnelles respecte les principes du RGPD
+        critere: Finalité, base légale, durée et données nécessaires sont renseignées pour un cas réel.
+        attendue: TC1-N2
+        rncp: [BC04-C2]
+      - code: B302.2
+        texte: Situer un système d’IA dans les niveaux de risque de l’AI Act
+        critere: Le niveau retenu est justifié par l’usage, non par la technologie.
+        attendue: TC1-N2
+        rncp: [BC04-C2, BC06-C1]
+      - code: B302.3
+        texte: Repérer un biais dans des données et décrire ses conséquences
+        critere: Un groupe mal représenté est identifié, chiffres à l’appui.
+        attendue: TC1-N2
+        rncp: [BC04-C2]
+      - code: B302.4
+        texte: Discuter l’impact social d’un système d’IA avec des arguments opposés
+        critere: Deux points de vue sont exposés loyalement avant la conclusion.
+        attendue: TC1-N2
+        rncp: [BC04-C2]
+      - code: B302.5
+        texte: "Proposer une règle de gouvernance : qui décide, qui contrôle, qui répond des erreurs"
+        critere: Chaque rôle est attribué à une fonction précise.
+        attendue: TC1-N2
+        rncp: [BC04-C2, BC04-C1]
+
+  - code: B303
+    annee: I3
+    fil: TC3
+    nom: Apprentissage non supervisé
+    court: Appren&shy;tissage non supervisé
+    heures: 10
+    objectif: Trouver une structure dans des données sans étiquettes.
+    prerequis: [B201, B202]
+    contenus:
+      - k-means et regroupement hiérarchique
+      - "Réduction de dimension : ACP, SVD"
+    evalue_sur: Étude d’un jeu de données industriel
+    micro:
+      - code: B303.1
+        texte: Reconnaître un problème sans étiquettes et choisir entre regroupement et réduction de dimension
+        critere: Le choix est relié à la question posée.
+        attendue: TC3-N2
+        rncp: [BC01-C1, BC05-C2]
+      - code: B303.2
+        texte: Regrouper des données par k-means et justifier le nombre de groupes
+        critere: Deux critères au moins appuient le nombre retenu.
+        attendue: TC3-N2
+        rncp: [BC01-C1, BC05-C2]
+      - code: B303.3
+        texte: Construire un regroupement hiérarchique et lire son dendrogramme
+        critere: La hauteur de coupe choisie est expliquée.
+        attendue: TC3-N2
+        rncp: [BC01-C1, BC05-C2]
+      - code: B303.4
+        texte: Réduire la dimension d’un jeu de données par ACP et interpréter les axes
+        critere: La part de variance conservée est donnée et deux axes sont interprétés.
+        attendue: TC3-N2
+        rncp: [BC01-C1, BC05-C2]
+      - code: B303.5
+        texte: Vérifier qu’un regroupement a un sens pour le métier
+        critere: Les groupes sont décrits avec les mots du domaine, sans surinterprétation.
+        attendue: TC3-N2
+        rncp: [BC01-C2, BC05-C2]
+
+  - code: B304
+    annee: I3
+    fil: TC3
+    nom: Introduction aux réseaux de neurones
+    court: Réseaux de neurones
+    heures: 30
+    objectif: Comprendre un réseau de neurones et en adapter un à un problème réel.
+    prerequis: [B205, B206]
+    contenus:
+      - Tenseurs
+      - Perceptron, MLP, CNN
+      - Rétropropagation
+      - Modèles de fondation, transfert et fine-tuning
+    evalue_sur: "Projet : modèle pré-entraîné adapté à un nouveau jeu de données"
+    micro:
+      - code: B304.1
+        texte: Manipuler des tenseurs et suivre leurs dimensions dans un réseau
+        critere: Les dimensions sont prévues avant l’exécution.
+        attendue: TC3-N2
+        rncp: [BC01-C1]
+      - code: B304.2
+        texte: Expliquer le rôle des couches, des poids et des fonctions d’activation
+        critere: La sortie d’un petit perceptron est calculée à la main.
+        attendue: TC3-N2
+        rncp: [BC01-C1]
+      - code: B304.3
+        texte: Expliquer la rétropropagation à partir de la descente de gradient
+        critere: Le sens de variation d’un poids est justifié sur un exemple.
+        attendue: TC3-N2
+        rncp: [BC01-C1]
+      - code: B304.4
+        texte: Entraîner un réseau simple et lire ses courbes d’apprentissage
+        critere: Un surapprentissage est reconnu et corrigé.
+        attendue: TC3-N2
+        rncp: [BC01-C1]
+      - code: B304.5
+        texte: Choisir entre perceptron multicouche et réseau convolutif selon les données
+        critere: Le choix tient compte de la structure et de la quantité des données.
+        attendue: TC3-N2
+        rncp: [BC01-C1]
+      - code: B304.6
+        texte: Adapter un modèle pré-entraîné à un nouveau jeu de données
+        critere: Le gain est mesuré par rapport à une référence simple.
+        attendue: TC3-N2
+        rncp: [BC01-C1, BC01-C4]
+      - code: B304.7
+        texte: "Choisir un modèle public à partir de sa fiche : données, licence, limites"
+        critere: Un modèle est écarté pour une raison documentée.
+        attendue: TC3-N2
+        rncp: [BC01-C4]
+
+  - code: B305
+    annee: I3
+    fil: TC3
+    nom: Vision par ordinateur
+    court: Vision par ordinateur
+    heures: 12
+    objectif: Faire reconnaître une forme ou un objet à une machine.
+    prerequis: [B102, B304]
+    contenus:
+      - OpenCV, traitements classiques
+      - CNN pré-entraîné
+    evalue_sur: Démonstration sur images réelles
+    micro:
+      - code: B305.1
+        texte: "Préparer une image : format, couleurs, dimensions, bruit"
+        critere: Le même traitement est appliqué à l’entraînement et à l’usage.
+        attendue: TC3-N2
+        rncp: [BC01-C3]
+      - code: B305.2
+        texte: Détecter une forme ou un contour avec des traitements classiques
+        critere: La détection fonctionne sur des images non vues pendant le réglage.
+        attendue: TC3-N2
+        rncp: [BC01-C3]
+      - code: B305.3
+        texte: Utiliser un réseau convolutif pré-entraîné pour classer ou détecter des objets
+        critere: Les performances sont mesurées sur des images prises en situation réelle.
+        attendue: TC3-N2
+        rncp: [BC01-C3, BC05-C1]
+      - code: B305.4
+        texte: Comparer traitement classique et réseau de neurones sur un même besoin
+        critere: La comparaison porte sur la précision, le temps de calcul et l’effort de réglage.
+        attendue: TC3-N2
+        rncp: [BC01-C3, BC01-C2]
+      - code: B305.5
+        texte: "Identifier les conditions qui font échouer le système : éclairage, angle, objet masqué"
+        critere: Au moins trois cas d’échec sont montrés.
+        attendue: TC3-N2
+        rncp: [BC01-C2, BC05-C1]
+
+  - code: B306
+    annee: I3
+    fil: TC2
+    nom: Aide à la décision
+    court: Aide à la décision
+    heures: 10
+    objectif: Donner à un décideur l’information utile, au bon moment.
+    prerequis: [B203, B204]
+    contenus:
+      - Tableaux de bord et indicateurs
+      - Prédiction ou alerte issue d’un modèle
+      - IA ou approche experte
+      - Power BI, Looker Studio, Metabase ou Streamlit
+    evalue_sur: Tableau de bord testé par un utilisateur
+    micro:
+      - code: B306.1
+        texte: Définir des indicateurs utiles à une décision précise
+        critere: Chaque indicateur a une définition, une unité et un usage.
+        attendue: TC2-N2
+        rncp: [BC04-C1, BC05-C4]
+      - code: B306.2
+        texte: Construire un tableau de bord lisible par son utilisateur
+        critere: Un utilisateur trouve la réponse attendue en moins d’une minute.
+        attendue: TC2-N2
+        rncp: [BC04-C1, BC05-C4]
+      - code: B306.3
+        texte: Intégrer une prédiction ou une alerte issue d’un modèle
+        critere: La source et l’incertitude de la prédiction sont affichées.
+        attendue: TC2-N2
+        rncp: [BC01-C2, BC05-C4]
+      - code: B306.4
+        texte: Régler un seuil d’alerte selon le coût des fausses alertes et des oublis
+        critere: Le seuil est justifié par une estimation des deux coûts.
+        attendue: TC2-N2
+        rncp: [BC04-C1, BC05-C4]
+      - code: B306.5
+        texte: Comparer l’apport de l’IA à une règle experte
+        critere: La règle experte est testée sur les mêmes données.
+        attendue: TC4-N2
+        rncp: [BC04-C1, BC01-C2]
+
+  - code: B307
+    annee: I3
+    fil: TC4
+    nom: Du besoin métier au cahier des charges IA
+    court: Cahier des charges IA
+    heures: 6
+    objectif: Transformer une demande floue en exigences que l’on peut vérifier.
+    prerequis: [B104]
+    contenus:
+      - Analyse du besoin
+      - Critères de performance
+      - "Contraintes : données, coûts, réglementation"
+      - Rédaction d’exigences
+    evalue_sur: Cahier des charges de trois pages
+    micro:
+      - code: B307.1
+        texte: Reformuler un besoin métier en question à laquelle des données peuvent répondre
+        critere: Le demandeur valide la reformulation.
+        attendue: TC4-N2
+        rncp: [BC03-C1, BC04-C1]
+      - code: B307.2
+        texte: Fixer des critères de performance liés à l’usage
+        critere: Chaque critère a une valeur cible et une méthode de mesure.
+        attendue: TC4-N2
+        rncp: [BC04-C1, BC03-C1]
+      - code: B307.3
+        texte: "Recenser les contraintes : données, coûts, délais, réglementation"
+        critere: Une contrainte bloquante est identifiée et traitée.
+        attendue: TC4-N2
+        rncp: [BC04-C1, BC03-C1]
+      - code: B307.4
+        texte: Rédiger des exigences vérifiables pour une solution d’IA
+        critere: Chaque exigence peut être contrôlée par un essai.
+        attendue: TC4-N2
+        rncp: [BC03-C1, BC04-C1]
+      - code: B307.5
+        texte: Conclure qu’une solution sans IA suffit, quand c’est le cas
+        critere: L’argument porte sur le coût, le risque et la qualité du résultat.
+        attendue: TC4-N2
+        rncp: [BC04-C1]
+
+  - code: B308
+    annee: I3
+    fil: S1
+    nom: IA embarquée
+    court: IA embarquée
+    heures: 16
+    objectif: Faire tourner un modèle sur un petit objet autonome.
+    prerequis: [B105, B209, B304]
+    contenus:
+      - Raspberry Pi et microcontrôleur
+      - Quantification, modèles compacts
+      - Énergie et latence
+    evalue_sur: Objet en état de marche, avec mesures de latence et de consommation
+    micro:
+      - code: B308.1
+        texte: Exécuter un modèle entraîné sur un Raspberry Pi
+        critere: Les résultats sont comparés à ceux de l’ordinateur, avec une tolérance annoncée.
+        attendue: S1-N2
+        rncp: [BC01-C3, BC05-C1]
+      - code: B308.2
+        texte: Réduire un modèle par quantification et mesurer la perte de précision
+        critere: Taille, latence et précision sont comparées avant et après.
+        attendue: S1-N2
+        rncp: [BC01-C3, BC05-C1]
+      - code: B308.3
+        texte: Porter un modèle compact sur un microcontrôleur
+        critere: Le modèle tient dans la mémoire disponible, chiffres à l’appui.
+        attendue: S1-N2
+        rncp: [BC01-C3, BC05-C1]
+      - code: B308.4
+        texte: Mesurer la latence et la consommation d’une inférence
+        critere: Le protocole est reproductible et l’incertitude est donnée.
+        attendue: S1-N2
+        rncp: [BC01-C4, BC06-C2]
+      - code: B308.5
+        texte: Choisir un compromis entre précision, latence et énergie
+        critere: Le compromis répond aux contraintes du cahier des charges.
+        attendue: S1-N2
+        rncp: [BC01-C3, BC05-C1]
+      - code: B308.6
+        texte: Enchaîner acquisition, inférence et action en temps contraint sur l’objet
+        critere: L’échéance est tenue sur cent exécutions.
+        attendue: S1-N2
+        rncp: [BC01-C3, BC05-C1]
+        excellence: true
+
+  - code: B309
+    annee: I3
+    fil: S1
+    nom: Architectures des systèmes informatiques
+    court: Archi&shy;tectures matérielles
+    heures: 8
+    objectif: Choisir le bon processeur pour un calcul donné.
+    prerequis: [B105]
+    contenus:
+      - CPU, GPU, NPU, TPU, DSP
+      - Coût de calcul et mémoire d’un modèle
+    evalue_sur: Comparaison chiffrée de deux cibles matérielles
+    micro:
+      - code: B309.1
+        texte: Distinguer CPU, GPU, NPU, TPU et DSP par leur usage
+        critere: À trois charges de calcul correspondent trois choix justifiés.
+        attendue: S1-N2
+        rncp: [BC01-C4, BC05-C1]
+      - code: B309.2
+        texte: Estimer la mémoire et le nombre d’opérations d’un modèle
+        critere: L’estimation est comparée à une mesure.
+        attendue: S1-N2
+        rncp: [BC01-C4, BC05-C1]
+      - code: B309.3
+        texte: "Repérer ce qui limite un calcul : mémoire, débit, processeur"
+        critere: Le facteur limitant est montré par une mesure.
+        attendue: S1-N2
+        rncp: [BC01-C2]
+      - code: B309.4
+        texte: Choisir une cible matérielle pour un modèle et un budget énergétique
+        critere: Deux cibles sont comparées sur le coût, la latence et l’énergie.
+        attendue: S1-N2
+        rncp: [BC01-C4, BC06-C2]
+
+  - code: B310
+    annee: I3
+    fil: S1
+    nom: Développement web serveur et conteneurisation
+    court: Web serveur et Docker
+    heures: 12
+    objectif: Mettre un modèle à disposition d’autres programmes.
+    prerequis: [B102, B106, B207]
+    contenus:
+      - API REST, FastAPI
+      - Docker
+      - Servir un modèle derrière une API
+    evalue_sur: Service conteneurisé, utilisé par un autre groupe
+    micro:
+      - code: B310.1
+        texte: Concevoir une API REST simple et la documenter
+        critere: Un autre groupe utilise l’API à partir de sa seule documentation.
+        attendue: S1-N2
+        rncp: [BC01-C3, BC05-C1]
+      - code: B310.2
+        texte: Développer un service avec FastAPI et contrôler les données reçues
+        critere: Une requête invalide renvoie une erreur claire sans arrêter le service.
+        attendue: S1-N2
+        rncp: [BC01-C3, BC05-C1]
+      - code: B310.3
+        texte: Mettre un modèle à disposition derrière une API
+        critere: La réponse contient le résultat et la version du modèle.
+        attendue: S1-N2
+        rncp: [BC01-C3, BC05-C1]
+      - code: B310.4
+        texte: Empaqueter un service dans un conteneur Docker
+        critere: Le service démarre à l’identique sur une autre machine.
+        attendue: S1-N2
+        rncp: [BC01-C3, BC05-C1]
+      - code: B310.5
+        texte: "Protéger un service : authentification, secrets, limites d’usage"
+        critere: Aucun secret n’est présent dans l’image ni dans le dépôt.
+        attendue: TC1-N2
+        rncp: [BC01-C3, BC05-C3]
+
+  - code: B311
+    annee: I3
+    fil: S1
+    nom: GitHub avancé
+    court: GitHub avancé
+    heures: 6
+    objectif: Développer à plusieurs sans se gêner.
+    prerequis: [B106]
+    contenus:
+      - Branches
+      - Revues de code
+      - Intégration continue
+    evalue_sur: Historique d’un projet d’équipe
+    micro:
+      - code: B311.1
+        texte: Travailler par branches et par demandes de fusion
+        critere: Aucune modification n’est faite directement sur la branche principale.
+        attendue: S1-N2
+        rncp: [BC03-C1]
+      - code: B311.2
+        texte: Relire le code d’un autre et formuler des remarques utiles
+        critere: Les remarques sont précises et reçoivent une réponse.
+        attendue: S1-N2
+        rncp: [BC03-C1]
+      - code: B311.3
+        texte: Résoudre un conflit de fusion
+        critere: Aucune contribution n’est perdue.
+        attendue: S1-N2
+        rncp: [BC01-C3]
+      - code: B311.4
+        texte: Lancer des tests automatiques à chaque envoi de code
+        critere: Une erreur volontaire est bloquée avant la fusion.
+        attendue: S1-N2
+        rncp: [BC01-C3]
+
+  - code: B401
+    annee: I4
+    fil: TC1
+    nom: Sécurité, évaluation, fiabilité et IA explicable
+    court: Fiabilité et IA explicable
+    heures: 14
+    objectif: Prouver qu’un modèle est fiable, et dire quand il ne l’est pas.
+    prerequis: [B301, B302, B304]
+    contenus:
+      - Attaques adversariales, empoisonnement, injection de prompt
+      - Robustesse et incertitude
+      - Interprétabilité (SHAP)
+      - Traçabilité, fiche modèle, validation sur données réelles
+    evalue_sur: Dossier d’évaluation et fiche de modèle
+    micro:
+      - code: B401.1
+        texte: Évaluer un modèle sur des données réelles, différentes de celles de l’entraînement
+        critere: L’écart avec les performances de laboratoire est mesuré et expliqué.
+        attendue: TC3-N3
+        rncp: [BC01-C2]
+      - code: B401.2
+        texte: Tester la robustesse d’un modèle face à des données bruitées ou inattendues
+        critere: La perte de performance est tracée selon l’ampleur de la perturbation.
+        attendue: TC3-N3
+        rncp: [BC01-C2, BC05-C3]
+      - code: B401.3
+        texte: Estimer et communiquer l’incertitude d’une prédiction
+        critere: Le système signale les cas où il ne doit pas décider seul.
+        attendue: TC3-N3
+        rncp: [BC01-C2]
+      - code: B401.4
+        texte: Expliquer une décision du modèle avec une méthode d’interprétabilité, comme SHAP
+        critere: L’explication et ses limites sont comprises par un utilisateur.
+        attendue: TC1-N3
+        rncp: [BC01-C2]
+      - code: B401.5
+        texte: Reconnaître les principales attaques contre un modèle et proposer une parade
+        critere: Attaque adversariale, empoisonnement et injection de prompt sont distingués.
+        attendue: TC1-N3
+        rncp: [BC01-C2, BC05-C3]
+      - code: B401.6
+        texte: "Assurer la traçabilité : données, versions, paramètres, résultats"
+        critere: Un résultat ancien est reproduit à partir des traces.
+        attendue: TC1-N3
+        rncp: [BC04-C4]
+      - code: B401.7
+        texte: Rédiger une fiche de modèle complète
+        critere: Usages prévus, usages exclus, résultats et limites y figurent.
+        attendue: TC1-N3
+        rncp: [BC04-C4]
+
+  - code: B402
+    annee: I4
+    fil: TC2
+    nom: Bases de données NoSQL
+    court: NoSQL
+    heures: 8
+    objectif: Choisir une base adaptée à des données massives ou peu structurées.
+    prerequis: [B203]
+    contenus:
+      - Documents
+      - Clé-valeur
+      - Colonnes
+      - Graphes
+    evalue_sur: Étude de choix et maquette
+    micro:
+      - code: B402.1
+        texte: "Distinguer les familles NoSQL : documents, clé-valeur, colonnes, graphes"
+        critere: Un cas d’usage adapté est donné pour chacune.
+        attendue: TC2-N3
+        rncp: [BC01-C4, BC05-C4]
+      - code: B402.2
+        texte: Choisir entre SQL et NoSQL selon les données et les requêtes
+        critere: Le choix est défendu sur le volume, la structure et la cohérence attendue.
+        attendue: TC2-N3
+        rncp: [BC01-C4, BC05-C4]
+      - code: B402.3
+        texte: Modéliser et interroger des données dans une base orientée documents
+        critere: Les requêtes du cas d’étude s’exécutent sans parcourir toute la base.
+        attendue: TC2-N3
+        rncp: [BC01-C4, BC05-C4]
+      - code: B402.4
+        texte: Stocker un flux de mesures en maîtrisant son volume
+        critere: La durée de conservation et l’agrégation sont définies.
+        attendue: TC2-N3
+        rncp: [BC01-C4, BC05-C4]
+
+  - code: B403
+    annee: I4
+    fil: TC2
+    nom: Données de capteurs et séries temporelles
+    court: Capteurs et séries tempo&shy;relles
+    heures: 12
+    objectif: Suivre un système dans le temps et repérer ce qui change.
+    prerequis: [B203, B204, B303]
+    contenus:
+      - Chaîne capteur, stockage, modèle
+      - Choix SQL ou NoSQL
+      - Modèles de séries temporelles, SVD
+      - Détection d’anomalies
+    evalue_sur: Chaîne de mesure complète avec détection d’anomalies
+    micro:
+      - code: B403.1
+        texte: Concevoir la chaîne qui va du capteur au stockage, puis au modèle
+        critere: Chaque étape indique son débit, son format et ses pertes possibles.
+        attendue: TC2-N3
+        rncp: [BC01-C2, BC05-C4]
+      - code: B403.2
+        texte: "Préparer une série temporelle : échantillonnage, trous, synchronisation"
+        critere: Les corrections sont tracées et leur effet est vérifié.
+        attendue: TC2-N3
+        rncp: [BC01-C2, BC05-C4]
+      - code: B403.3
+        texte: Repérer tendance, saisonnalité et rupture
+        critere: Les trois sont montrées sur une série réelle.
+        attendue: TC2-N3
+        rncp: [BC01-C2, BC05-C4]
+      - code: B403.4
+        texte: Prévoir une série et comparer à une référence simple
+        critere: La validation respecte l’ordre du temps.
+        attendue: TC2-N3
+        rncp: [BC02-C4, BC05-C4]
+      - code: B403.5
+        texte: Détecter des anomalies sur un flux de capteurs
+        critere: Le taux de fausses alertes est mesuré.
+        attendue: TC2-N3
+        rncp: [BC01-C2, BC02-C4]
+
+  - code: B404
+    annee: I4
+    fil: TC3
+    nom: LLM appliqués, automatisation et agents
+    court: LLM et agents
+    heures: 16
+    objectif: Intégrer un modèle de langage dans un outil utile et contrôlé.
+    prerequis: [B104, B304, B310]
+    contenus:
+      - Embeddings, RAG
+      - Appels d’API
+      - Orchestration d’agents
+      - Évaluation des sorties
+    evalue_sur: Assistant démontré et évalué
+    micro:
+      - code: B404.1
+        texte: Représenter des textes par des embeddings et mesurer leur proximité
+        critere: Les rapprochements erronés sont commentés.
+        attendue: TC3-N3
+        rncp: [BC01-C4]
+      - code: B404.2
+        texte: Construire un assistant qui s’appuie sur une base documentaire (RAG)
+        critere: Chaque réponse cite le passage utilisé.
+        attendue: TC3-N3
+        rncp: [BC01-C4, BC03-C3]
+      - code: B404.3
+        texte: Appeler un modèle par API en maîtrisant coût, délai et erreurs
+        critere: Le coût par requête est estimé et une panne est gérée.
+        attendue: TC3-N3
+        rncp: [BC01-C4]
+      - code: B404.4
+        texte: Organiser un agent qui utilise des outils, avec des limites et une validation humaine
+        critere: Aucune action irréversible n’est lancée sans accord.
+        attendue: TC3-N3
+        rncp: [BC03-C3, BC01-C4]
+      - code: B404.5
+        texte: Évaluer les sorties d’un LLM avec un jeu de questions de référence
+        critere: Deux versions sont comparées sur les mêmes questions.
+        attendue: TC3-N3
+        rncp: [BC01-C4, BC01-C2]
+      - code: B404.6
+        texte: Choisir une tâche à automatiser et chiffrer le gain
+        critere: Le gain tient compte du temps de contrôle humain.
+        attendue: TC4-N3
+        rncp: [BC03-C3]
+
+  - code: B405
+    annee: I4
+    fil: TC4
+    nom: Propriété intellectuelle et licences
+    court: Propriété intellec&shy;tuelle
+    heures: 4
+    objectif: Savoir ce que l’on a le droit de réutiliser et de diffuser.
+    prerequis: [B302]
+    contenus:
+      - Licences des modèles et des jeux de données
+      - Droit d’auteur et IA générative
+    evalue_sur: Analyse de licences d’un projet
+    micro:
+      - code: B405.1
+        texte: Lire la licence d’un modèle ou d’un jeu de données et en déduire les usages permis
+        critere: Un usage interdit est repéré dans un cas fourni.
+        attendue: TC4-N3
+        rncp: [BC03-C2]
+      - code: B405.2
+        texte: Expliquer les enjeux de droit d’auteur liés à l’IA générative
+        critere: Les points établis et les points encore débattus sont distingués.
+        attendue: TC4-N3
+        rncp: [BC03-C4]
+      - code: B405.3
+        texte: Choisir une licence pour son propre travail
+        critere: Le choix est cohérent avec les composants repris.
+        attendue: TC4-N3
+        rncp: [BC03-C2, BC03-C4]
+
+  - code: B406
+    annee: I4
+    fil: S1
+    nom: Réseaux de neurones avancés
+    court: Réseaux avancés
+    heures: 20
+    objectif: Comprendre les modèles de langage de l’intérieur et savoir les affiner.
+    prerequis: [B304]
+    contenus:
+      - Séquences (RNN)
+      - Transformers
+      - NanoGPT
+      - Fine-tuning
+    evalue_sur: Petit modèle entraîné et modèle affiné, comparés
+    micro:
+      - code: B406.1
+        texte: Traiter une séquence avec un réseau récurrent et en montrer les limites
+        critere: La perte d’information sur une longue séquence est illustrée.
+        attendue: S1-N3
+        rncp: [BC01-C1]
+      - code: B406.2
+        texte: Expliquer le mécanisme d’attention d’un transformer
+        critere: Les poids d’attention d’un exemple court sont interprétés.
+        attendue: S1-N3
+        rncp: [BC01-C1]
+      - code: B406.3
+        texte: Entraîner un petit modèle de langage, de type NanoGPT
+        critere: Découpage du texte, apprentissage et génération sont expliqués.
+        attendue: S1-N3
+        rncp: [BC01-C1, BC01-C4]
+      - code: B406.4
+        texte: Affiner un modèle existant sur un domaine précis
+        critere: Le modèle affiné est comparé au modèle d’origine sur des cas réservés.
+        attendue: S1-N3
+        rncp: [BC01-C4, BC01-C1]
+      - code: B406.5
+        texte: Décider entre affinage, base documentaire et simple consigne
+        critere: Le choix est argumenté par les données disponibles, le coût et la maintenance.
+        attendue: S1-N3
+        rncp: [BC01-C4]
+
+  - code: B407
+    annee: I4
+    fil: S1
+    nom: IA appliquée aux systèmes
+    court: IA appliquée aux systèmes
+    heures: 16
+    objectif: Utiliser l’IA pour entretenir et piloter une installation réelle.
+    prerequis: [B306, B403]
+    contenus:
+      - Maintenance prédictive
+      - Prévision énergétique
+    evalue_sur: Étude de cas sur données d’exploitation
+    micro:
+      - code: B407.1
+        texte: Construire un modèle de maintenance prédictive à partir de données de machine
+        critere: Le délai d’alerte obtenu est utile à la maintenance.
+        attendue: S1-N3
+        rncp: [BC02-C1, BC01-C2]
+      - code: B407.2
+        texte: Prévoir une consommation ou une production d’énergie
+        critere: L’erreur est comparée à une prévision simple et exprimée en énergie.
+        attendue: S1-N3
+        rncp: [BC02-C4]
+      - code: B407.3
+        texte: "Relier une prédiction à une action : réglage, arrêt, intervention"
+        critere: Le gain attendu et le risque d’erreur sont chiffrés.
+        attendue: S1-N3
+        rncp: [BC01-C2, BC02-C4]
+      - code: B407.4
+        texte: Prendre en compte le vieillissement du système et l’évolution de ses données
+        critere: Un critère de réentraînement est proposé.
+        attendue: S1-N3
+        rncp: [BC02-C1, BC01-C2]
+      - code: B407.5
+        texte: Restituer les résultats à un exploitant non spécialiste
+        critere: L’exploitant sait quoi faire de l’alerte.
+        attendue: S1-N3
+        rncp: [BC01-C2]
+
+  - code: B408
+    annee: I4
+    fil: S1
+    nom: Déploiement et MLOps
+    court: Déploiement et MLOps
+    heures: 12
+    objectif: Mettre un modèle en production et l’y maintenir.
+    prerequis: [B310, B311]
+    contenus:
+      - Fondamentaux du cloud
+      - Déploiement à grande échelle
+      - Supervision, dérive des données
+      - CI/CD des modèles, distribution des tâches
+    evalue_sur: Chaîne de déploiement démontrée
+    micro:
+      - code: B408.1
+        texte: Expliquer les services de base du cloud et leur coût
+        critere: Le coût mensuel d’un déploiement simple est estimé.
+        attendue: S1-N3
+        rncp: [BC01-C4]
+      - code: B408.2
+        texte: Déployer un modèle et savoir revenir à la version précédente
+        critere: Le retour arrière est démontré.
+        attendue: S1-N3
+        rncp: [BC01-C4, BC05-C1]
+      - code: B408.3
+        texte: Automatiser les tests, la construction et la mise en production d’un modèle
+        critere: Un modèle moins bon que le précédent est bloqué.
+        attendue: S1-N3
+        rncp: [BC04-C4, BC05-C1]
+      - code: B408.4
+        texte: Surveiller les performances et détecter une dérive des données
+        critere: Une dérive simulée déclenche une alerte.
+        attendue: S1-N3
+        rncp: [BC04-C4]
+      - code: B408.5
+        texte: Répartir des calculs entre plusieurs machines
+        critere: Le gain de temps est mesuré et comparé au coût.
+        attendue: S1-N3
+        rncp: [BC01-C4, BC05-C1]
+        excellence: true
+
+  - code: B501
+    annee: I5
+    fil: TC4
+    nom: Pilotage de projet IA
+    court: Pilotage de projet IA
+    heures: [16, 20]
+    objectif: Conduire un projet d’IA, du besoin à la mise en service.
+    prerequis: [B307, B405]
+    contenus:
+      - Cahier des charges
+      - Faire ou acheter, évaluation d’un fournisseur
+      - Coût et retour sur investissement
+      - Dialogue avec des experts, conduite du changement
+    evalue_sur: Dossier de projet défendu devant un jury
+    micro:
+      - code: B501.1
+        texte: Rédiger le cahier des charges d’un projet d’IA, de la donnée à la mise en service
+        critere: Les critères d’acceptation sont mesurables.
+        attendue: TC4-N3
+        rncp: [BC03-C1, BC04-C1]
+      - code: B501.2
+        texte: Arbitrer entre développer, acheter et adapter une solution
+        critere: Les options sont comparées sur le coût complet, le délai et la dépendance.
+        attendue: TC4-N3
+        rncp: [BC03-C2, BC04-C1]
+      - code: B501.3
+        texte: Évaluer un fournisseur de solution d’IA
+        critere: Les questions portent sur les données, les performances, la sécurité et la fin du contrat.
+        attendue: TC4-N3
+        rncp: [BC03-C2]
+      - code: B501.4
+        texte: Estimer le coût et le retour sur investissement d’un projet
+        critere: Les hypothèses sont visibles et un scénario défavorable est étudié.
+        attendue: TC4-N3
+        rncp: [BC04-C1, BC03-C2]
+      - code: B501.5
+        texte: Dialoguer avec des experts en IA et traduire leurs réponses pour un décideur
+        critere: Le décideur comprend l’enjeu et les limites, sans jargon.
+        attendue: TC4-N3
+        rncp: [BC03-C1]
+      - code: B501.6
+        texte: Accompagner les équipes dont le travail change
+        critere: Les craintes recueillies reçoivent une réponse concrète.
+        attendue: TC4-N3
+        rncp: [BC03-C1]
+
+  - code: B502
+    annee: I5
+    fil: TC1
+    nom: IA frugale et impact environnemental
+    court: IA frugale
+    heures: [8, 12]
+    objectif: Obtenir le résultat utile avec le moins de ressources possible.
+    prerequis: [B308, B309]
+    contenus:
+      - Mesure de la consommation
+      - Choix de modèles sobres
+      - Référentiel AFNOR sur l’IA frugale
+    evalue_sur: Bilan énergétique d’un système d’IA
+    micro:
+      - code: B502.1
+        texte: Mesurer ou estimer la consommation d’un modèle, de l’entraînement à l’usage
+        critere: Le périmètre de la mesure est précisé.
+        attendue: TC1-N3
+        rncp: [BC04-C2, BC06-C2]
+      - code: B502.2
+        texte: Choisir le modèle le plus sobre qui répond au besoin
+        critere: Un modèle plus petit est testé avant un plus grand.
+        attendue: TC1-N3
+        rncp: [BC04-C2, BC06-C2]
+      - code: B502.3
+        texte: Appliquer les bonnes pratiques du référentiel AFNOR sur l’IA frugale
+        critere: Trois pratiques sont appliquées et leur effet est estimé.
+        attendue: TC1-N3
+        rncp: [BC04-C2, BC06-C4]
+      - code: B502.4
+        texte: Mettre en balance le bénéfice d’un système d’IA et son impact environnemental
+        critere: Le cas où il vaut mieux renoncer est examiné.
+        attendue: TC1-N3
+        rncp: [BC04-C2, BC06-C4]
+
+  - code: B503
+    annee: I5
+    fil: TC1
+    nom: Conformité AI Act
+    court: Confor&shy;mité AI Act
+    heures: 6
+    objectif: Vérifier qu’un système d’IA respecte le règlement européen.
+    prerequis: [B302, B401]
+    contenus:
+      - Classification des risques
+      - Obligations selon le niveau de risque
+      - Documentation et fiche d’analyse
+    evalue_sur: Fiche d’analyse d’un système réel
+    micro:
+      - code: B503.1
+        texte: Classer un système d’IA selon son niveau de risque et justifier ce classement
+        critere: Le texte en vigueur est cité, avec sa date.
+        attendue: TC1-N3
+        rncp: [BC04-C2, BC06-C1]
+      - code: B503.2
+        texte: Lister les obligations qui en découlent pour chaque acteur
+        critere: Fournisseur et déployeur sont distingués.
+        attendue: TC1-N3
+        rncp: [BC04-C2, BC06-C1]
+      - code: B503.3
+        texte: Constituer la documentation d’un système d’IA
+        critere: Une personne extérieure comprend le système et ses limites.
+        attendue: TC1-N3
+        rncp: [BC03-C1, BC04-C2]
+      - code: B503.4
+        texte: Rédiger un plan de mise en conformité
+        critere: Chaque écart a une action, un responsable et une échéance.
+        attendue: TC1-N3
+        rncp: [BC03-C1, BC04-C2]
+
+  - code: B504
+    annee: I5
+    fil: S1
+    nom: Limites et risques des systèmes critiques
+    court: Systèmes critiques
+    heures: [12, 16]
+    objectif: Décider où l’IA peut intervenir sans mettre le système en danger.
+    prerequis: [B401, B407]
+    contenus:
+      - Sûreté de fonctionnement
+      - IA dans les systèmes critiques
+      - Évaluation globale des performances
+    evalue_sur: Analyse de risques d’un système avec IA
+    micro:
+      - code: B504.1
+        texte: Conduire une analyse de risques sur un système qui intègre de l’IA
+        critere: Les défaillances du modèle sont traitées au même titre que celles du matériel.
+        attendue: S1-N3
+        rncp: [BC02-C1, BC05-C3]
+      - code: B504.2
+        texte: Prévoir un mode de repli quand le modèle se trompe ou s’arrête
+        critere: Le système reste sûr lors d’une panne provoquée.
+        attendue: S1-N3
+        rncp: [BC01-C3, BC05-C3]
+      - code: B504.3
+        texte: Évaluer les performances globales du système, au-delà du seul modèle
+        critere: L’évaluation inclut l’humain, le matériel et les délais.
+        attendue: S1-N3
+        rncp: [BC02-C1, BC01-C3]
+      - code: B504.4
+        texte: Définir les limites d’emploi d’une IA dans un système critique
+        critere: Les conditions où son usage est interdit sont écrites.
+        attendue: S1-N3
+        rncp: [BC02-C1, BC05-C3]
+      - code: B504.5
+        texte: Construire un dossier qui démontre le niveau de sûreté atteint
+        critere: Chaque affirmation renvoie à une preuve.
+        attendue: S1-N3
+        rncp: [BC02-C1, BC05-C3]
+        excellence: true

@@ -1,0 +1,14 @@
+@charset "utf-8";
+// Remplace le _main.scss du thème bulma-clean-theme 1.3.1, à l'identique sauf
+// l'import Google Fonts (aucune requête vers un service tiers) et les partiels
+// du thème que ce site n'utilise pas (vitrine, page promo, catégories).
+// Les variables sont définies avant, dans assets/css/_tokens.scss.
+
+$modal-content-width: 800px;
+
+@import "../node_modules/bulma/sass";
+@import "../node_modules/bulma/sass/utilities/mixins";
+$hero-darken: $dark !default;
+
+@import "layout";
+@import "syntax";

@@ -1,0 +1,1189 @@
+# UE3 Informatique, données et IA : contenu de la page /ue3/ (les vues et les totaux en sont déduits).
+# PROPOSITION pour 2027-2028, à valider.
+#
+# themes       : lignes de la carte et du tableau. Un module cite le rang de son thème (1 à 6).
+# semestres    : colonnes. `marche` : niveau affiché sur la marche de la carte.
+# competences  : compétences du référentiel travaillées ; `total` : nombre de ses compétences élémentaires.
+# elementaires : compétences élémentaires du référentiel. Le site demarche-competences ne les
+#                numérote pas : les codes CE suivent leur ordre d'affichage.
+# modules :
+#   court       : libellé des tuiles ; &shy; indique où couper le mot s'il manque de place
+#   prerequis   : modules sur lesquels celui-ci s'appuie
+#   nouveau     : true si le module n'a pas d'équivalent dans le plan de masse 2026-2027
+#   cette_annee : ce qui existe en 2026-2027
+#   micro       : micro-compétences, dans l'ordre d'affichage
+#     code        : ne change plus une fois attribué, bandeau_ia.yml y fait référence
+#     ce, niveau  : compétence élémentaire et niveau visé (A1, A2, B1)
+#     rncp        : rattachement principal d'abord, puis secondaires
+#     excellence  : true si elle dépasse le socle attendu de tous
+#
+# Le build s'arrête si un code est inconnu ou en double (_plugins/programme.rb).
+
+themes:
+  - Systèmes et sécurité
+  - Program&shy;mation
+  - Embarqué
+  - Données
+  - Web et architecture
+  - IA
+
+semestres:
+  - code: S1
+    annee: I1
+    marche: A1
+    niveau: A1
+    titre: Programmer et comprendre
+    objectif: faire fonctionner un premier programme sur un robot, et l’expliquer.
+    projet: Otto MKS
+
+  - code: S2
+    annee: I1
+    marche: A2
+    niveau: A2
+    titre: Structurer et interagir
+    objectif: écrire un programme complet et faire dialoguer une carte avec ses composants et le réseau.
+    projet: Console façon Game Boy, robotique mobile
+
+  - code: S3
+    annee: I2
+    marche: A2 → B1
+    niveau: A2 vers B1
+    titre: Exploiter la donnée
+    objectif: stocker, nettoyer et analyser des mesures, et piloter une machine depuis une page web.
+    projet: Machine That Draws
+
+  - code: S4
+    annee: I2
+    marche: B1
+    niveau: B1, A2 pour l’apprentissage automatique
+    titre: Développer et évaluer
+    objectif: concevoir un système connecté complet et entraîner un premier modèle d’IA.
+    projet: Robot autonome apprenant
+
+competences:
+  - code: CP2
+    nom: Modéliser
+    total: 5
+  - code: CP4
+    nom: Analyser
+    total: 10
+  - code: CP5
+    nom: Concevoir
+    total: 6
+  - code: CP6
+    nom: Programmer
+    total: 11
+  - code: CP7
+    nom: Prototyper
+    total: 7
+  - code: CP8
+    nom: S’intégrer et collaborer
+    total: 10
+
+elementaires:
+  - code: CE2.2
+    texte: Mobiliser les mathématiques et les lois physiques pour construire un modèle simple.
+  - code: CE2.3
+    texte: Résoudre le modèle par une méthode analytique ou numérique appropriée.
+  - code: CE4.1
+    texte: Identifier les fonctions, les composants et l’architecture d’un système simple.
+  - code: CE4.2
+    texte: Expliquer les chaînes d’information et d’énergie et les interactions entre les éléments.
+  - code: CE4.3
+    texte: "Lire des représentations techniques : plans, assemblages, schémas électriques, schémas fonctionnels et diagrammes simples."
+  - code: CE4.4
+    texte: Extraire les informations utiles d’une fiche technique, d’un manuel ou d’une documentation.
+  - code: CE4.5
+    texte: Lire un programme existant et expliquer sa structure, ses entrées, ses sorties et son fonctionnement utile.
+  - code: CE4.6
+    texte: Identifier les conditions d’utilisation, les limites et les informations manquantes d’une ressource.
+  - code: CE4.7
+    texte: Structurer, stocker et interroger des données simples.
+  - code: CE4.8
+    texte: Nettoyer, transformer et représenter un jeu de données.
+  - code: CE4.9
+    texte: Interpréter des indicateurs et des visualisations.
+  - code: CE4.10
+    texte: Interpréter les résultats d’un modèle et identifier ses limites.
+  - code: CE5.1
+    texte: Traduire un besoin donné en fonctions, contraintes et critères vérifiables.
+  - code: CE5.2
+    texte: Comparer des solutions connues et justifier la solution retenue.
+  - code: CE5.6
+    texte: Prévoir les interfaces mécaniques, électriques et informationnelles.
+  - code: CE6.1
+    texte: Traduire une fonction attendue en algorithme.
+  - code: CE6.2
+    texte: Structurer un programme et utiliser des bibliothèques adaptées.
+  - code: CE6.3
+    texte: Acquérir, traiter et restituer des données.
+  - code: CE6.4
+    texte: Développer une interface utilisateur simple.
+  - code: CE6.5
+    texte: Programmer des entrées et sorties et mettre en œuvre des communications usuelles dans un système embarqué.
+  - code: CE6.6
+    texte: Tester, déboguer et corriger un programme.
+  - code: CE6.7
+    texte: Comprendre et expliquer le code repris ou produit avec assistance, et maîtriser les modifications effectuées.
+  - code: CE6.8
+    texte: Mettre en œuvre une chaîne simple de traitement des données.
+  - code: CE6.9
+    texte: Appliquer un modèle supervisé connu à un problème délimité, avec une démarche et des outils fournis.
+  - code: CE6.10
+    texte: Séparer les données d’apprentissage et de test.
+  - code: CE6.11
+    texte: Exécuter l’évaluation et vérifier le fonctionnement de la solution.
+  - code: CE7.3
+    texte: Intégrer les parties mécaniques, électroniques et logicielles.
+  - code: CE7.5
+    texte: Rechercher méthodiquement l’origine d’un dysfonctionnement simple et apporter une correction.
+  - code: CE7.7
+    texte: Vérifier, lorsque le système s’y prête, sa consommation, son autonomie et sa gestion de l’énergie.
+  - code: CE8.6
+    texte: Documenter le travail pour le rendre compréhensible et reprenable, en identifiant les sources, les contributions externes et leurs règles de réutilisation.
+  - code: CE8.7
+    texte: Appliquer les consignes de sécurité, les principes de prévention et les pratiques élémentaires de sécurité numérique et de protection des données.
+  - code: CE8.9
+    texte: Utiliser les outils d’IA avec discernement, vérifier leurs productions et respecter la confidentialité.
+
+modules:
+  - code: M11
+    semestre: S1
+    theme: 1
+    nom: Environnement de travail, sécurité numérique et Git
+    court: Environ&shy;nement et Git
+    heures: 12
+    objectif: "Travailler proprement dès les premières semaines : fichiers rangés, comptes protégés, travail versionné."
+    nouveau: true
+    cette_annee: Nouveau module
+    contenus:
+      - Arborescence, nommage, formats, sauvegarde
+      - Mots de passe, double authentification, hameçonnage
+      - Linux et ligne de commande
+      - Éditeur de code et chaîne de compilation
+      - "Git et GitHub : cloner, valider, pousser, historique"
+      - README en Markdown
+    evalue_sur: Dépôt GitHub du projet de S1, ouvert dès les premières semaines
+    projet: Otto MKS
+    micro:
+      - code: M11.1
+        texte: "Organiser les fichiers d’un projet : arborescence, nommage, formats, sauvegarde"
+        critere: Un autre étudiant retrouve un fichier demandé sans aide.
+        ce: CE8.6
+        niveau: A1
+        rncp: [BC03-C1]
+      - code: M11.2
+        texte: "Protéger ses comptes : mot de passe robuste, gestionnaire, double authentification, repérage d’un hameçonnage"
+        critere: Double authentification active sur GitHub ; les messages piégés d’un lot d’exemples sont repérés et justifiés.
+        ce: CE8.7
+        niveau: A1
+        rncp: [BC01-C3, BC05-C3]
+      - code: M11.3
+        texte: Installer et configurer un environnement de développement en suivant une documentation
+        critere: Un programme de test fourni s’exécute sur son poste.
+        ce: CE4.4
+        niveau: A1
+        rncp: [BC01-C1]
+      - code: M11.4
+        texte: Se déplacer dans une arborescence et manipuler des fichiers en ligne de commande sous Linux
+        critere: Une série de manipulations est réalisée sans interface graphique.
+        ce: CE6.2
+        niveau: A1
+        rncp: [BC01-C1]
+      - code: M11.5
+        texte: "Versionner son travail : cloner, valider, pousser, relire l’historique, revenir à une version antérieure"
+        critere: L’historique montre des validations régulières aux messages explicites.
+        ce: CE8.6
+        niveau: A1
+        rncp: [BC03-C1]
+      - code: M11.6
+        texte: Rédiger un README en Markdown qui permet à un tiers de reprendre le projet
+        critere: Un tiers installe et lance le projet avec le seul README.
+        ce: CE8.6
+        niveau: A1
+        rncp: [BC03-C1]
+      - code: M11.7
+        texte: Tenir les mots de passe, clés et données personnelles hors d’un dépôt partagé
+        critere: Aucun secret dans le dépôt ; le fichier .gitignore est expliqué.
+        ce: CE8.7
+        niveau: A1
+        rncp: [BC01-C3, BC05-C3]
+
+  - code: M12
+    semestre: S1
+    theme: 2
+    nom: Algorithmique et bases de la programmation
+    court: Algorith&shy;mique
+    heures: 18
+    objectif: Transformer un problème en programme simple, et savoir expliquer chaque ligne.
+    cette_annee: Algorithmique & Programmation (S1, 49 h), en partie
+    contenus:
+      - Pseudo-code et organigramme
+      - Variables, types, expressions
+      - Conditions et boucles
+      - Fonctions et procédures
+      - Tableaux et parcours
+      - Cas de test et recherche d’erreur
+    evalue_sur: Contrôle sur machine et explication orale de 5 min sur un programme personnel
+    projet: Otto MKS
+    micro:
+      - code: M12.1
+        texte: Décomposer un problème en étapes et l’écrire en pseudo-code ou en organigramme
+        critere: Un autre étudiant code la solution à partir de la seule description.
+        ce: CE6.1
+        niveau: A1
+        rncp: [BC01-C1]
+      - code: M12.2
+        texte: Dérouler à la main un programme court et prévoir sa sortie
+        critere: Le tableau de suivi des variables est exact, boucle comprise.
+        ce: CE4.5
+        niveau: A1
+        rncp: [BC01-C1]
+      - code: M12.3
+        texte: Traduire une règle en conditions et en boucles
+        critere: Le programme donne le résultat attendu et s’arrête dans tous les cas.
+        ce: CE6.1
+        niveau: A1
+        rncp: [BC01-C1]
+      - code: M12.4
+        texte: Découper un programme en fonctions avec paramètres et valeur de retour
+        critere: Chaque fonction a un seul rôle ; aucun bloc n’est recopié.
+        ce: CE6.2
+        niveau: A1
+        rncp: [BC01-C1]
+      - code: M12.5
+        texte: "Parcourir et modifier un tableau : recherche, minimum et maximum, moyenne, comptage"
+        critere: Les quatre traitements fonctionnent sans dépasser les bornes du tableau.
+        ce: CE6.3
+        niveau: A1
+        rncp: [BC01-C1]
+      - code: M12.6
+        texte: Tester un programme sur des cas normaux, limites et erronés, puis le corriger
+        critere: Une table de tests est fournie ; l’erreur trouvée est expliquée.
+        ce: CE6.6
+        niveau: A1
+        rncp: [BC01-C1]
+      - code: M12.7
+        texte: Expliquer ligne par ligne un programme court, écrit ou repris
+        critere: Les questions « que se passe-t-il si on change cette ligne ? » trouvent une réponse juste.
+        ce: CE6.7
+        niveau: A1
+        rncp: [BC01-C1]
+
+  - code: M13
+    semestre: S1
+    theme: 3
+    nom: Programmation C orientée embarqué
+    court: C embarqué
+    heures: 24
+    objectif: "Faire réagir un robot : lire un capteur, commander un moteur, trouver l’erreur."
+    prerequis: [M12]
+    cette_annee:
+      - Algorithmique & Programmation (S1, 49 h), en partie
+      - Microprocesseurs (S3, 39 h), bases avancées en S1
+    contenus:
+      - Compilation, téléversement, messages d’erreur
+      - Types entiers, constantes, contraintes de mémoire
+      - Entrées et sorties numériques et analogiques, PWM
+      - Temps non bloquant, notion de temps réel
+      - Fichiers .h et .c, bibliothèques
+      - Liaison série
+    evalue_sur: Programme du robot Otto dans le dépôt et TP noté sur carte
+    projet: Otto MKS
+    micro:
+      - code: M13.1
+        texte: Compiler, téléverser et exécuter un programme C sur une carte, en exploitant les messages d’erreur
+        critere: Une erreur de compilation introduite par l’enseignant est corrigée seul.
+        ce: CE6.6
+        niveau: A1
+        rncp: [BC01-C3]
+      - code: M13.2
+        texte: Choisir des types et des constantes adaptés aux contraintes de mémoire
+        critere: Un dépassement de capacité est repéré et corrigé.
+        ce: CE6.2
+        niveau: A1
+        rncp: [BC01-C3]
+      - code: M13.3
+        texte: Lire et commander des entrées et sorties numériques, analogiques et PWM
+        critere: Un bouton, un capteur et un servomoteur fonctionnent dans un même programme.
+        ce: CE6.5
+        niveau: A1
+        rncp: [BC01-C3]
+      - code: M13.4
+        texte: "Relier un programme à son schéma de câblage : broches, tensions, courants admissibles"
+        critere: Les numéros de broche du code correspondent au schéma ; une tension incompatible est signalée.
+        ce: CE4.3
+        niveau: A1
+        rncp: [BC01-C3]
+      - code: M13.5
+        texte: Gérer le temps sans bloquer le programme
+        critere: Deux actions de périodes différentes tournent en parallèle sans delay().
+        ce: CE6.5
+        niveau: A1
+        rncp: [BC01-C3]
+      - code: M13.6
+        texte: Structurer un programme en fonctions et en fichiers, avec une bibliothèque fournie
+        critere: Le programme est réparti en fichiers .h et .c et compile sans avertissement.
+        ce: CE6.2
+        niveau: A1
+        rncp: [BC01-C3]
+      - code: M13.7
+        texte: Suivre des variables par la liaison série pour localiser une erreur
+        critere: L’origine de l’erreur est démontrée par les valeurs affichées.
+        ce: CE6.6
+        niveau: A1
+        rncp: [BC01-C3]
+      - code: M13.8
+        texte: Décrire et coder un comportement sous forme de machine à états
+        critere: Le diagramme et le code ont les mêmes états et les mêmes transitions.
+        ce: CE6.1
+        niveau: A2
+        rncp: [BC01-C3, BC01-C1]
+        excellence: true
+
+  - code: M14
+    semestre: S1
+    theme: 6
+    nom: Introduction à l’IA et charte d’usage
+    court: Usage de l’IA
+    heures: 6
+    objectif: Savoir quand utiliser une IA, comment vérifier sa réponse et comment le déclarer.
+    nouveau: true
+    cette_annee: Nouveau module
+    contenus:
+      - Définitions, panorama des outils, usages industriels
+      - "4D : déléguer, décrire, discerner, faire preuve de diligence"
+      - "Demande structurée : contexte, contraintes, exemples"
+      - Hallucinations, biais, confidentialité
+      - Règles d’usage des assistants de code
+      - Charte, intégrité académique, citation
+    evalue_sur: Fiche d’usage de l’IA jointe au rapport de projet de S1
+    projet: Otto MKS
+    micro:
+      - code: M14.1
+        texte: Décider si une tâche peut être confiée à une IA, selon l’enjeu, la charte et les données (déléguer)
+        critere: Des situations d’exemple sont classées et chaque choix est justifié.
+        ce: CE8.9
+        niveau: A1
+        rncp: [BC01-C4, BC04-C2]
+      - code: M14.2
+        texte: "Formuler une demande précise : contexte, contraintes, exemples, format attendu (décrire)"
+        critere: Deux versions d’une demande sont comparées ; l’amélioration est expliquée.
+        ce: CE8.9
+        niveau: A1
+        rncp: [BC01-C4]
+      - code: M14.3
+        texte: Repérer une erreur ou une hallucination et la vérifier par une source ou un test (discerner)
+        critere: Au moins une erreur est trouvée dans une réponse fournie, preuve à l’appui.
+        ce: CE8.9
+        niveau: A1
+        rncp: [BC01-C4]
+      - code: M14.4
+        texte: "Déclarer son usage de l’IA : outil, rôle, vérifications faites (diligence)"
+        critere: La fiche d’usage est complète et cohérente avec le travail rendu.
+        ce: CE8.6
+        niveau: A1
+        rncp: [BC04-C2]
+      - code: M14.5
+        texte: Identifier les données à ne pas transmettre à un service d’IA
+        critere: Les données personnelles et confidentielles d’un document d’exemple sont repérées.
+        ce: CE8.7
+        niveau: A1
+        rncp: [BC04-C2, BC05-C3]
+      - code: M14.6
+        texte: Expliquer simplement ce que fait un modèle génératif et pourquoi il peut se tromper
+        critere: Explication de deux minutes, sans contresens, à un non-spécialiste.
+        ce: CE4.10
+        niveau: A1
+        rncp: [BC01-C4]
+      - code: M14.7
+        texte: "Reprendre un code proposé par une IA : l’expliquer, le tester et le modifier soi-même"
+        critere: La modification demandée est faite sans assistance et testée.
+        ce: CE6.7
+        niveau: A1
+        rncp: [BC01-C4, BC01-C1]
+
+  - code: M21
+    semestre: S2
+    theme: 2
+    nom: Programmation Python
+    court: Python
+    heures: 27
+    objectif: Écrire un programme complet, le tester et le rendre réutilisable.
+    prerequis: [M12, M14]
+    cette_annee:
+      - Projet informatique (S2, 27 h)
+      - Algorithmique & Programmation (S1, 49 h), en partie
+    contenus:
+      - Syntaxe Python, passage du C au Python
+      - Listes, dictionnaires, tuples, files
+      - Fichiers texte, CSV et JSON
+      - Modules, bibliothèques, environnements virtuels
+      - Exceptions et tests
+      - Interface simple
+      - Mini-projet en binôme (9 h)
+    evalue_sur: Dépôt du mini-projet et démonstration commentée de 10 min
+    projet: Console façon Game Boy / Robotique mobile
+    micro:
+      - code: M21.1
+        texte: Transposer en Python un algorithme déjà écrit en C
+        critere: Les deux versions donnent le même résultat ; deux différences sont expliquées.
+        ce: CE6.1
+        niveau: A2
+        rncp: [BC01-C1]
+      - code: M21.2
+        texte: "Choisir une structure de données adaptée : liste, dictionnaire, tuple, file"
+        critere: "Le choix est justifié par l’usage : ordre, accès par clé, modification."
+        ce: CE6.2
+        niveau: A2
+        rncp: [BC01-C1]
+      - code: M21.3
+        texte: Lire et écrire des données dans des fichiers texte, CSV et JSON
+        critere: Un fichier écrit puis relu redonne les mêmes données.
+        ce: CE6.3
+        niveau: A2
+        rncp: [BC01-C1]
+      - code: M21.4
+        texte: Choisir et installer une bibliothèque dans un environnement virtuel, après avoir vérifié sa documentation, sa licence et ses limites
+        critere: Le choix est justifié ; le projet se réinstalle sur un autre poste à partir de la liste des dépendances.
+        ce: CE4.6
+        niveau: A2
+        rncp: [BC01-C1]
+      - code: M21.5
+        texte: Structurer un programme en modules et en fonctions documentées
+        critere: Les noms et les commentaires suffisent à comprendre le rôle de chaque fonction.
+        ce: CE6.2
+        niveau: A2
+        rncp: [BC01-C1]
+      - code: M21.6
+        texte: Traiter les saisies invalides et les erreurs prévisibles
+        critere: Le programme ne s’arrête pas sur une saisie erronée et informe l’utilisateur.
+        ce: CE6.6
+        niveau: A2
+        rncp: [BC01-C1]
+      - code: M21.7
+        texte: Écrire des tests automatiques simples
+        critere: Au moins trois tests par fonction clé, dont un cas limite.
+        ce: CE6.6
+        niveau: A2
+        rncp: [BC01-C1]
+      - code: M21.8
+        texte: Développer une interface simple, en console ou graphique
+        critere: Un utilisateur extérieur se sert du programme sans explication.
+        ce: CE6.4
+        niveau: A2
+        rncp: [BC01-C3]
+      - code: M21.9
+        texte: Lire et modifier un programme Python existant de quelques fichiers
+        critere: Entrées, sorties et rôle des fichiers sont présentés ; une fonction est ajoutée.
+        ce: CE4.5
+        niveau: A2
+        rncp: [BC01-C1]
+      - code: M21.10
+        texte: "Se servir d’un assistant de code sans perdre la maîtrise : relire, tester, réécrire ce qui n’est pas compris"
+        critere: Les passages assistés sont signalés dans le dépôt et expliqués à l’oral.
+        ce: CE8.9
+        niveau: A2
+        rncp: [BC01-C4]
+      - code: M21.11
+        texte: Conduire un mini-projet en binôme avec branches et relecture du code de l’autre
+        critere: Chaque branche fusionnée a été relue et commentée par le binôme.
+        ce: CE8.6
+        niveau: A2
+        rncp: [BC03-C1]
+        excellence: true
+
+  - code: M22
+    semestre: S2
+    theme: 3
+    nom: "Microcontrôleur : entrées-sorties et bus de communication"
+    court: Micro&shy;contrôleur et bus
+    heures: 18
+    objectif: Faire dialoguer une carte avec un écran, un capteur ou un joystick.
+    prerequis: [M13]
+    cette_annee: Microprocesseurs (S3, 39 h), en partie
+    contenus:
+      - "Architecture d’un microcontrôleur : processeur, mémoires, périphériques"
+      - Broches, niveaux logiques, binaire et hexadécimal
+      - Bus I2C, SPI et UART
+      - Temporisateurs et interruptions
+      - Convertisseur analogique-numérique et filtrage simple
+      - Méthode de diagnostic
+    evalue_sur: Console ou robot en état de marche et TP noté de diagnostic
+    projet: Console façon Game Boy / Robotique mobile
+    micro:
+      - code: M22.1
+        texte: Extraire d’une fiche technique les broches, tensions, adresses et limites d’emploi d’un composant
+        critere: Les valeurs relevées sont exactes et la page source est indiquée.
+        ce: CE4.4
+        niveau: A2
+        rncp: [BC01-C1]
+      - code: M22.2
+        texte: Expliquer le rôle du processeur, des mémoires, des temporisateurs et des périphériques
+        critere: Un schéma-bloc est légendé et commenté sans erreur majeure.
+        ce: CE4.1
+        niveau: A2
+        rncp: [BC01-C1]
+      - code: M22.3
+        texte: Lire et convertir des valeurs binaires et hexadécimales pour configurer un composant
+        critere: Une adresse et un octet de configuration sont interprétés bit par bit.
+        ce: CE6.3
+        niveau: A2
+        rncp: [BC01-C3]
+      - code: M22.4
+        texte: Échanger des données avec un composant par bus I2C
+        critere: Le composant est détecté à son adresse et une valeur cohérente est lue.
+        ce: CE6.5
+        niveau: A2
+        rncp: [BC01-C3]
+      - code: M22.5
+        texte: Mettre en œuvre une liaison SPI ou UART et dire dans quels cas la préférer à l’I2C
+        critere: L’échange fonctionne ; la comparaison porte sur le débit et le nombre de fils.
+        ce: CE6.5
+        niveau: A2
+        rncp: [BC01-C3]
+      - code: M22.6
+        texte: Déclencher une action par interruption ou par temporisateur
+        critere: L’appui est pris en compte même pendant un traitement long.
+        ce: CE6.5
+        niveau: A2
+        rncp: [BC01-C3]
+      - code: M22.7
+        texte: Acquérir une mesure analogique, la filtrer et la convertir en grandeur physique
+        critere: L’écart avec un instrument de référence est mesuré et commenté.
+        ce: CE6.3
+        niveau: A2
+        rncp: [BC01-C3, BC01-C2]
+      - code: M22.8
+        texte: "Localiser une panne : programme, câblage ou composant"
+        critere: "La démarche est notée : hypothèse, essai, conclusion."
+        ce: CE7.5
+        niveau: A2
+        rncp: [BC01-C1, BC01-C2]
+      - code: M22.9
+        texte: Réduire la consommation par la mise en veille du microcontrôleur
+        critere: La consommation est mesurée avant et après.
+        ce: CE7.7
+        niveau: A2
+        rncp: [BC01-C4, BC06-C2]
+        excellence: true
+
+  - code: M23
+    semestre: S2
+    theme: 1
+    nom: Systèmes informatiques et réseaux
+    court: Systèmes et réseaux
+    heures: 15
+    objectif: Comprendre ce qui se passe dans un ordinateur et entre deux machines.
+    prerequis: [M11]
+    cette_annee: Systèmes Info (S2, 25 h)
+    contenus:
+      - Processeur, mémoire vive, stockage, processeur graphique
+      - "Système d’exploitation : processus, droits, services"
+      - Adresse IP, port, DNS, client et serveur
+      - HTTP et WebSocket
+      - Wifi sur microcontrôleur
+      - Mises à jour, droits minimaux, chiffrement
+    evalue_sur: "TP noté : carte connectée au réseau et panne à diagnostiquer"
+    projet: Console façon Game Boy (Snake multijoueur)
+    micro:
+      - code: M23.1
+        texte: Identifier les composants d’un ordinateur et leur effet sur les performances
+        critere: Le composant limitant d’une situation donnée est désigné et justifié.
+        ce: CE4.1
+        niveau: A2
+        rncp: [BC01-C1]
+      - code: M23.2
+        texte: Observer les processus, les droits et les services d’un système Linux
+        critere: Un processus est retrouvé puis arrêté ; un problème de droits est résolu.
+        ce: CE4.1
+        niveau: A2
+        rncp: [BC01-C1]
+      - code: M23.3
+        texte: "Décrire un échange client-serveur : adresse IP, port, DNS, requête, réponse"
+        critere: Le trajet d’une requête est schématisé dans le bon ordre.
+        ce: CE4.2
+        niveau: A2
+        rncp: [BC01-C1, BC05-C1]
+      - code: M23.4
+        texte: Connecter une carte en wifi et échanger des données avec un navigateur
+        critere: Une action dans le navigateur agit sur la carte, et inversement.
+        ce: CE6.5
+        niveau: A2
+        rncp: [BC01-C3, BC05-C1]
+      - code: M23.5
+        texte: Diagnostiquer une panne réseau simple
+        critere: La cause est trouvée parmi adresse, port, nom ou liaison, commandes à l’appui.
+        ce: CE7.5
+        niveau: A2
+        rncp: [BC01-C1]
+      - code: M23.6
+        texte: "Appliquer les pratiques de base : mises à jour, droits minimaux, connexions chiffrées"
+        critere: Les faiblesses d’une configuration fournie sont repérées et corrigées.
+        ce: CE8.7
+        niveau: A2
+        rncp: [BC01-C3, BC05-C3]
+
+  - code: M31
+    semestre: S3
+    theme: 3
+    nom: C avancé embarqué et notions de C++
+    court: C avancé embarqué et notions de C++
+    heures: 20
+    objectif: Piloter les moteurs d’une machine avec un programme C bien structuré, et s’initier aux classes C++.
+    prerequis: [M13, M22]
+    cette_annee:
+      - Algorithmique et Programmation (S3, 52 h), en partie
+      - Microprocesseurs (S3, 39 h), en partie
+    contenus:
+      - Structures, énumérations, pointeurs, passage par adresse
+      - Pile, tas et mémoire d’un microcontrôleur
+      - Projet multifichier et bibliothèque réutilisable
+      - Moteurs pas à pas sans blocage
+      - Interprétation de commandes de tracé
+      - "Notions de C++ : classe, objet, constructeur, méthodes"
+    evalue_sur: Bibliothèque de pilotage des moteurs, documentée et utilisée dans le projet
+    projet: Machine That Draws
+    micro:
+      - code: M31.1
+        texte: Regrouper des données dans des structures et des énumérations
+        critere: Un moteur est décrit par une structure ; en ajouter un second ne duplique aucun code.
+        ce: CE6.2
+        niveau: B1
+        rncp: [BC01-C3]
+      - code: M31.2
+        texte: Utiliser les pointeurs et le passage par adresse sans erreur de mémoire
+        critere: Une erreur de mémoire est expliquée puis corrigée dans un code fourni.
+        ce: CE6.6
+        niveau: B1
+        rncp: [BC01-C3]
+      - code: M31.3
+        texte: Organiser un projet C en modules aux interfaces claires
+        critere: Chaque fichier .h n’expose que les fonctions utiles aux autres modules.
+        ce: CE6.2
+        niveau: B1
+        rncp: [BC01-C3]
+      - code: M31.4
+        texte: Traduire une suite de commandes de tracé en déplacements
+        critere: Une figure fournie est tracée ; l’écart de dimensions est mesuré.
+        ce: CE6.1
+        niveau: B1
+        rncp: [BC01-C3, BC01-C1]
+      - code: M31.5
+        texte: Piloter des moteurs pas à pas de façon coordonnée, sans bloquer le programme
+        critere: Deux axes se déplacent ensemble et l’arrêt d’urgence reste actif.
+        ce: CE6.5
+        niveau: B1
+        rncp: [BC01-C3]
+      - code: M31.6
+        texte: Tester un module isolément avant de l’intégrer
+        critere: Un programme de test séparé existe et couvre les cas limites.
+        ce: CE6.6
+        niveau: B1
+        rncp: [BC01-C3, BC01-C2]
+      - code: M31.7
+        texte: Documenter une bibliothèque pour qu’une autre équipe la réutilise, sources et licences comprises
+        critere: Une autre équipe l’utilise à partir de la seule documentation.
+        ce: CE8.6
+        niveau: B1
+        rncp: [BC03-C1]
+      - code: M31.8
+        texte: Lire une bibliothèque C++ existante et utiliser ses classes
+        critere: Les méthodes utiles au besoin sont choisies et leur rôle est expliqué.
+        ce: CE4.5
+        niveau: B1
+        rncp: [BC01-C3]
+      - code: M31.9
+        texte: Écrire une classe C++ simple qui représente un composant
+        critere: Deux objets de la même classe pilotent deux composants.
+        ce: CE6.2
+        niveau: A2
+        rncp: [BC01-C3]
+
+  - code: M32
+    semestre: S3
+    theme: 4
+    nom: Bases de données relationnelles et SQL
+    court: SQL
+    heures: 12
+    objectif: Ranger des mesures dans une base et y retrouver une réponse.
+    prerequis: [M21]
+    nouveau: true
+    cette_annee: Nouveau module
+    contenus:
+      - Entités, attributs, relations
+      - Tables, types, clés primaires et étrangères
+      - Filtres, tris, jointures
+      - Agrégations
+      - Stockage de séries de mesures
+      - Accès depuis Python
+      - Minimisation des données personnelles
+    evalue_sur: Base de mesures et jeu de requêtes commentées
+    projet: Machine That Draws (journal des essais)
+    micro:
+      - code: M32.1
+        texte: "Traduire un besoin en schéma de données : entités, attributs, relations"
+        critere: Le schéma ne répète aucune information et répond aux questions posées.
+        ce: CE4.7
+        niveau: A2
+        rncp: [BC01-C1, BC05-C4]
+      - code: M32.2
+        texte: Créer des tables avec types, clés primaires et clés étrangères
+        critere: La base refuse une donnée incohérente.
+        ce: CE4.7
+        niveau: A2
+        rncp: [BC01-C2, BC05-C4]
+      - code: M32.3
+        texte: Enregistrer une série de mesures horodatées
+        critere: Un fichier CSV de mesures est importé sans perte ni doublon.
+        ce: CE4.7
+        niveau: A2
+        rncp: [BC01-C2, BC05-C4]
+      - code: M32.4
+        texte: "Interroger une base : filtre, tri, jointure de deux ou trois tables"
+        critere: Les requêtes demandées renvoient le résultat exact.
+        ce: CE4.7
+        niveau: B1
+        rncp: [BC01-C2, BC05-C4]
+      - code: M32.5
+        texte: Répondre à une question par une agrégation et commenter le résultat
+        critere: Le résultat est juste et formulé en une phrase compréhensible.
+        ce: CE4.9
+        niveau: B1
+        rncp: [BC01-C2, BC05-C4]
+      - code: M32.6
+        texte: Interroger la base depuis Python avec des requêtes paramétrées
+        critere: Aucune requête n’est construite par collage de texte ; le risque d’injection est expliqué.
+        ce: CE6.8
+        niveau: B1
+        rncp: [BC01-C3, BC05-C3]
+      - code: M32.7
+        texte: Limiter les données personnelles stockées et leur durée de conservation
+        critere: Chaque donnée personnelle conservée est justifiée, ou supprimée.
+        ce: CE8.7
+        niveau: A2
+        rncp: [BC04-C2, BC05-C3]
+
+  - code: M33
+    semestre: S3
+    theme: 4
+    nom: Analyse et visualisation de données (Python)
+    court: Analyse de données
+    heures: 16
+    objectif: Passer d’un fichier brut à un graphique juste et lisible.
+    prerequis: [M21, M32]
+    nouveau: true
+    cette_annee: Nouveau module
+    contenus:
+      - "NumPy : tableaux et calcul vectorisé"
+      - "pandas : chargement, filtrage, regroupement, fusion"
+      - Valeurs manquantes, doublons, valeurs aberrantes
+      - Normalisation
+      - "Matplotlib : choix du graphique, axes, unités"
+      - Corrélation et causalité
+    evalue_sur: "Carnet Python reproductible : du fichier brut au graphique commenté"
+    projet: Machine That Draws (essais et précision)
+    micro:
+      - code: M33.1
+        texte: Manipuler des tableaux NumPy sans boucle explicite
+        critere: Un calcul sur une colonne s’écrit en une expression et son résultat est vérifié.
+        ce: CE6.3
+        niveau: A2
+        rncp: [BC01-C2, BC05-C4]
+      - code: M33.2
+        texte: "Charger un jeu de données et en dresser l’état : types, effectifs, valeurs manquantes"
+        critere: Les défauts du jeu fourni sont listés avant tout traitement.
+        ce: CE4.8
+        niveau: A2
+        rncp: [BC01-C2, BC05-C4]
+      - code: M33.3
+        texte: Nettoyer un jeu de données et consigner ses choix
+        critere: Chaque suppression ou correction est justifiée par écrit.
+        ce: CE4.8
+        niveau: B1
+        rncp: [BC01-C2, BC05-C4]
+      - code: M33.4
+        texte: "Transformer des données : filtrer, regrouper, fusionner, normaliser"
+        critere: La table obtenue répond à la question ; les effectifs sont contrôlés.
+        ce: CE4.8
+        niveau: B1
+        rncp: [BC01-C2, BC05-C4]
+      - code: M33.5
+        texte: Choisir et tracer un graphique adapté au message
+        critere: Axes, unités et légende sont présents ; le graphique se lit sans explication.
+        ce: CE4.8
+        niveau: B1
+        rncp: [BC01-C2, BC05-C4]
+      - code: M33.6
+        texte: Interpréter moyenne, dispersion et corrélation sans conclure à tort à une causalité
+        critere: La conclusion est nuancée et appuyée sur un chiffre.
+        ce: CE4.9
+        niveau: B1
+        rncp: [BC01-C2, BC05-C4]
+      - code: M33.7
+        texte: Enchaîner lecture, nettoyage, calcul et graphique dans un traitement reproductible
+        critere: Le carnet s’exécute d’un bout à l’autre sur un nouveau fichier.
+        ce: CE6.8
+        niveau: B1
+        rncp: [BC01-C2, BC05-C4]
+      - code: M33.8
+        texte: "Contrôler une analyse produite avec l’aide d’une IA : données, calculs, conclusion"
+        critere: Les chiffres sont recalculés sur un échantillon ; une erreur introduite est trouvée.
+        ce: CE8.9
+        niveau: B1
+        rncp: [BC01-C4, BC01-C2]
+      - code: M33.9
+        texte: Présenter des indicateurs dans un tableau de bord simple
+        critere: Un filtre au moins fonctionne et chaque indicateur est défini.
+        ce: CE6.4
+        niveau: B1
+        rncp: [BC01-C2, BC05-C4]
+        excellence: true
+
+  - code: M34
+    semestre: S3
+    theme: 5
+    nom: Développement web client
+    court: Web client
+    heures: 12
+    objectif: Piloter et surveiller une machine depuis une page web.
+    prerequis: [M23]
+    nouveau: true
+    cette_annee: Nouveau module
+    contenus:
+      - HTML sémantique et accessibilité
+      - CSS et adaptation à l’écran
+      - "JavaScript : événements et modification de la page"
+      - Format JSON et requêtes
+      - WebSocket côté navigateur
+      - Outils de développement du navigateur
+    evalue_sur: Page de commande ou de suivi de la machine
+    projet: Machine That Draws (page de pilotage)
+    micro:
+      - code: M34.1
+        texte: Structurer une page en HTML sémantique et accessible
+        critere: La page se parcourt au clavier ; titres et libellés sont corrects.
+        ce: CE6.4
+        niveau: A2
+        rncp: [BC01-C3]
+      - code: M34.2
+        texte: Mettre en forme une page qui s’adapte au téléphone et à l’ordinateur
+        critere: Aucun contenu n’est coupé sur les deux tailles d’écran.
+        ce: CE6.4
+        niveau: A2
+        rncp: [BC01-C3]
+      - code: M34.3
+        texte: Réagir à une action de l’utilisateur en JavaScript
+        critere: L’affichage change sans rechargement de la page.
+        ce: CE6.4
+        niveau: A2
+        rncp: [BC01-C3]
+      - code: M34.4
+        texte: Récupérer des données JSON et les afficher
+        critere: Une donnée absente ou une erreur de requête est signalée à l’écran.
+        ce: CE6.3
+        niveau: A2
+        rncp: [BC01-C3, BC05-C1]
+      - code: M34.5
+        texte: Commander un objet connecté depuis une page et gérer la perte de liaison
+        critere: L’état affiché reste juste quand la carte est débranchée.
+        ce: CE6.5
+        niveau: B1
+        rncp: [BC01-C3, BC05-C1]
+      - code: M34.6
+        texte: Déboguer une page avec les outils du navigateur
+        critere: L’erreur est localisée dans la console ou l’onglet réseau.
+        ce: CE6.6
+        niveau: A2
+        rncp: [BC01-C3]
+
+  - code: M41
+    semestre: S4
+    theme: 6
+    nom: "Apprentissage supervisé : première mise en œuvre"
+    court: Apprentis&shy;sage supervisé
+    heures: 18
+    objectif: Entraîner un premier modèle avec une démarche fournie, et savoir ce qu’il vaut.
+    prerequis: [M33, M14]
+    nouveau: true
+    cette_annee: Nouveau module
+    contenus:
+      - Régression et classification
+      - Données d’apprentissage et de test
+      - Régression linéaire et logistique
+      - Fonction de coût et descente de gradient
+      - Erreur, précision, rappel, matrice de confusion
+      - Surapprentissage, biais-variance, régularisation
+      - "Aperçu : k plus proches voisins, arbres de décision"
+    evalue_sur: Carnet d’entraînement et fiche de modèle d’une page
+    projet: Robot autonome apprenant
+    micro:
+      - code: M41.1
+        texte: Reconnaître un problème de régression ou de classification, et un cas où l’apprentissage automatique est inutile
+        critere: Des cas d’exemple sont classés et justifiés.
+        ce: CE6.9
+        niveau: A2
+        rncp: [BC01-C1, BC05-C2]
+      - code: M41.2
+        texte: Séparer les données d’apprentissage et de test, et expliquer pourquoi
+        critere: Aucune donnée de test ne sert à l’entraînement ni à la normalisation.
+        ce: CE6.10
+        niveau: A2
+        rncp: [BC01-C1, BC05-C2]
+      - code: M41.3
+        texte: Entraîner un modèle linéaire ou logistique avec les outils fournis
+        critere: L’entraînement est reproductible et ses paramètres sont expliqués.
+        ce: CE6.9
+        niveau: A2
+        rncp: [BC01-C1, BC05-C2]
+      - code: M41.4
+        texte: Expliquer la fonction de coût et la descente de gradient sur un exemple à une variable
+        critere: L’effet d’un pas trop grand ou trop petit est montré sur une courbe.
+        ce: CE2.3
+        niveau: A2
+        rncp: [BC01-C1, BC05-C2]
+      - code: M41.5
+        texte: "Calculer et lire des mesures de performance : erreur, précision, rappel, matrice de confusion"
+        critere: La mesure retenue est reliée à la conséquence d’une erreur dans le cas traité.
+        ce: CE6.11
+        niveau: A2
+        rncp: [BC01-C2, BC05-C2]
+      - code: M41.6
+        texte: Comparer un modèle à une référence simple, selon la démarche fournie
+        critere: Le gain par rapport à la référence est chiffré.
+        ce: CE6.11
+        niveau: A2
+        rncp: [BC01-C2, BC05-C2]
+      - code: M41.7
+        texte: Repérer un surapprentissage et décrire l’effet de la régularisation
+        critere: L’écart entre apprentissage et test est interprété correctement.
+        ce: CE4.10
+        niveau: A2
+        rncp: [BC01-C1, BC05-C2]
+      - code: M41.8
+        texte: "Rédiger une fiche de modèle : données, résultats, limites, biais possibles"
+        critere: Les cas où le modèle ne doit pas être utilisé sont indiqués.
+        ce: CE4.10
+        niveau: A2
+        rncp: [BC01-C1, BC04-C2]
+      - code: M41.9
+        texte: Choisir et régler seul un modèle parmi plusieurs familles, par validation croisée
+        critere: Le choix est argumenté par les résultats, la simplicité et le coût de calcul.
+        ce: CE6.9
+        niveau: B1
+        rncp: [BC01-C1, BC05-C2]
+        excellence: true
+
+  - code: M42
+    semestre: S4
+    theme: 2
+    nom: Algorithmique avancée
+    court: Algorith&shy;mique avancée
+    heures: 16
+    objectif: Choisir un algorithme pour son coût, et faire trouver son chemin à un robot.
+    prerequis: [M12, M21]
+    cette_annee: Algorithmique et Programmation (S3, 52 h), en partie
+    contenus:
+      - Complexité en temps et en mémoire
+      - Tris et recherche dichotomique
+      - Récursivité
+      - Piles, files, dictionnaires
+      - "Graphes : définition, représentation, parcours"
+      - Plus court chemin
+      - Tests unitaires
+    evalue_sur: Contrôle sur machine et algorithme de déplacement intégré au robot
+    projet: Robot autonome apprenant (déplacements)
+    micro:
+      - code: M42.1
+        texte: Estimer la complexité d’un algorithme ou d’une structure de données et la confronter à un temps mesuré
+        critere: La courbe de temps mesurée confirme ou corrige l’estimation.
+        ce: CE6.1
+        niveau: B1
+        rncp: [BC01-C1]
+      - code: M42.2
+        texte: Programmer et comparer deux algorithmes de tri
+        critere: Le choix est justifié selon la taille et l’ordre des données.
+        ce: CE6.1
+        niveau: B1
+        rncp: [BC01-C1]
+      - code: M42.3
+        texte: Écrire une fonction récursive et en garantir l’arrêt
+        critere: Le cas d’arrêt est identifié ; une version itérative est proposée.
+        ce: CE6.1
+        niveau: B1
+        rncp: [BC01-C1]
+      - code: M42.4
+        texte: Modéliser une situation par un graphe
+        critere: Sommets, arêtes et poids sont définis sur un plan réel.
+        ce: CE2.2
+        niveau: B1
+        rncp: [BC01-C1, BC05-C2]
+      - code: M42.5
+        texte: Parcourir un graphe en largeur et en profondeur
+        critere: L’ordre de visite est prévu à la main puis vérifié par le programme.
+        ce: CE6.1
+        niveau: B1
+        rncp: [BC01-C1]
+      - code: M42.6
+        texte: Calculer un plus court chemin avec un algorithme connu
+        critere: Le chemin est exact sur une carte de test, obstacle compris.
+        ce: CE6.1
+        niveau: B1
+        rncp: [BC01-C1]
+      - code: M42.7
+        texte: Couvrir un algorithme par des tests unitaires, cas limites compris
+        critere: Graphe vide, sommet isolé et chemin impossible sont testés.
+        ce: CE6.6
+        niveau: B1
+        rncp: [BC01-C1]
+      - code: M42.8
+        texte: "Reprendre un algorithme proposé par une IA ou un tiers : l’expliquer, trouver ses défauts, justifier les corrections"
+        critere: Un cas qui met la version initiale en échec est fourni avec sa correction.
+        ce: CE6.7
+        niveau: B1
+        rncp: [BC01-C1, BC01-C4]
+      - code: M42.9
+        texte: Adapter le calcul de chemin à un environnement qui change
+        critere: Le robot recalcule sa route quand un obstacle apparaît.
+        ce: CE6.1
+        niveau: B1
+        rncp: [BC01-C1]
+        excellence: true
+
+  - code: M43
+    semestre: S4
+    theme: 5
+    nom: Introduction à UML et architecture système
+    court: UML et architec&shy;ture
+    heures: 12
+    objectif: Dessiner un système avant de le construire, et justifier ses choix.
+    prerequis: [M31]
+    nouveau: true
+    cette_annee: Nouveau module
+    contenus:
+      - Exigences vérifiables et cas d’utilisation
+      - Diagrammes de classes, de séquence et d’états
+      - Découpage matériel et logiciel
+      - Interfaces et protocoles
+      - Calcul sur la carte, sur un PC ou sur un serveur
+    evalue_sur: Dossier d’architecture du projet, quatre pages au plus
+    projet: Robot autonome apprenant (cahier des charges)
+    micro:
+      - code: M43.1
+        texte: Traduire un besoin en cas d’utilisation et en exigences vérifiables
+        critere: Chaque exigence peut être contrôlée par un essai précis.
+        ce: CE5.1
+        niveau: B1
+        rncp: [BC03-C1, BC01-C3]
+      - code: M43.2
+        texte: Lire et tracer un diagramme de classes cohérent avec un code
+        critere: Le diagramme et le code correspondent dans les deux sens.
+        ce: CE4.3
+        niveau: B1
+        rncp: [BC01-C1, BC05-C2]
+      - code: M43.3
+        texte: Représenter un échange entre éléments par un diagramme de séquence
+        critere: L’ordre des messages et le cas d’erreur sont représentés.
+        ce: CE4.2
+        niveau: B1
+        rncp: [BC01-C1, BC05-C2]
+      - code: M43.4
+        texte: Représenter un comportement par un diagramme d’états
+        critere: Aucun état n’est sans issue, sauf arrêt voulu.
+        ce: CE4.3
+        niveau: B1
+        rncp: [BC01-C1, BC05-C2]
+      - code: M43.5
+        texte: "Décrire l’architecture d’un système : blocs, interfaces, protocoles"
+        critere: Chaque liaison indique la donnée échangée, son format et son protocole.
+        ce: CE5.6
+        niveau: B1
+        rncp: [BC01-C3, BC05-C1]
+      - code: M43.6
+        texte: Justifier la répartition des calculs entre carte, ordinateur et serveur
+        critere: Deux options sont comparées sur le délai, l’énergie et la dépendance au réseau.
+        ce: CE5.2
+        niveau: B1
+        rncp: [BC01-C4, BC05-C1]
+      - code: M43.7
+        texte: Proposer une architecture complète et en discuter les points faibles
+        critere: Au moins un point de défaillance est traité par une solution de repli.
+        ce: CE5.2
+        niveau: B1
+        rncp: [BC01-C3, BC05-C2]
+        excellence: true
+
+  - code: M44
+    semestre: S4
+    theme: 3
+    nom: Objets connectés et chaîne de données
+    court: Objets connectés
+    heures: 14
+    objectif: "Relier ce qui précède : du capteur à la base de données, puis à la page web."
+    prerequis: [M22, M23, M31, M32, M34]
+    cette_annee: C.P. & Électronique des objets connectés (S4, 36 h), en partie
+    contenus:
+      - Wifi, Bluetooth basse consommation, LoRa
+      - Publication et abonnement avec MQTT
+      - Horodatage, perte de messages, reprise
+      - Du capteur à la base, puis à la page web
+      - Identifiants et chiffrement
+      - Consommation et autonomie
+    evalue_sur: "Démonstration de la chaîne complète : capteur, base de données, page web"
+    projet: Robot autonome apprenant (télémétrie)
+    micro:
+      - code: M44.1
+        texte: Choisir une liaison sans fil selon la portée, le débit et l’énergie
+        critere: Trois liaisons sont comparées avec des valeurs issues de documentations.
+        ce: CE5.2
+        niveau: B1
+        rncp: [BC01-C3, BC05-C1]
+      - code: M44.2
+        texte: Publier et recevoir des messages horodatés avec MQTT
+        critere: Deux objets échangent par des sujets nommés de façon cohérente.
+        ce: CE6.5
+        niveau: B1
+        rncp: [BC01-C3, BC05-C1]
+      - code: M44.3
+        texte: Enregistrer les mesures reçues dans une base et les relire
+        critere: Les mesures d’une séance entière se retrouvent par une requête.
+        ce: CE6.8
+        niveau: B1
+        rncp: [BC01-C2, BC05-C4]
+      - code: M44.4
+        texte: Afficher les mesures sur une page web au fil de l’eau
+        critere: La page se met à jour sans rechargement et indique l’heure de la dernière mesure.
+        ce: CE6.4
+        niveau: B1
+        rncp: [BC01-C3, BC05-C1]
+      - code: M44.5
+        texte: Gérer une coupure de liaison et des données manquantes
+        critere: Après une coupure provoquée, la transmission reprend et le trou est signalé.
+        ce: CE6.3
+        niveau: B1
+        rncp: [BC01-C3, BC05-C3]
+      - code: M44.6
+        texte: "Sécuriser la chaîne : identifiants hors du code, accès limités, échanges chiffrés"
+        critere: Une connexion sans identifiant est refusée.
+        ce: CE8.7
+        niveau: B1
+        rncp: [BC01-C3, BC05-C3]
+      - code: M44.7
+        texte: Estimer la consommation et en déduire une fréquence d’envoi sobre
+        critere: L’autonomie estimée est comparée à une mesure ; le gain d’une fréquence plus basse est chiffré.
+        ce: CE7.7
+        niveau: B1
+        rncp: [BC01-C4, BC06-C2]
+      - code: M44.8
+        texte: Intégrer et démontrer la chaîne complète, du capteur à la page web
+        critere: La démonstration fonctionne et chaque maillon est expliqué.
+        ce: CE7.3
+        niveau: B1
+        rncp: [BC01-C4, BC05-C1]
+      - code: M44.9
+        texte: Exécuter sur la carte un modèle simple entraîné dans M41
+        critere: Les prédictions de la carte sont comparées à celles de l’ordinateur.
+        ce: CE7.3
+        niveau: B1
+        rncp: [BC01-C3, BC05-C1]
+        excellence: true

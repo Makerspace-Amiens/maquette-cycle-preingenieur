@@ -1,0 +1,55 @@
+{%- comment -%}
+Barre d'outils et cadres des cinq vues, remplis par assets/js/ue3.js ou bandeau-ia.js.
+  colonnes : semestres ou années (_data), pour le filtre de la liste
+  colonnes_nom, colonnes_toutes : libellés de ce filtre
+  filtre, filtre_nom : second bouton de filtre (code lu par le script, libellé)
+  exemple : texte d'exemple du champ de recherche
+  competences_nom : nom de la vue Compétences, lu par les lecteurs d'écran
+{%- endcomment -%}
+<noscript><p class="page-en-cours"><strong>JavaScript est désactivé.</strong> Les vues de cette page en ont besoin pour s'afficher.</p></noscript>
+<div class="prog-outils">
+    <div class="prog-vues" role="group" aria-label="Choisir la vue">
+        <button data-v="carte" aria-pressed="true">Carte</button>
+        <button data-v="tableau" aria-pressed="false">Tableau</button>
+        <button data-v="competences" aria-pressed="false">Compétences</button>
+        <button data-v="micro" aria-pressed="false">Micro-compétences</button>
+        <button data-v="rncp" aria-pressed="false">RNCP</button>
+    </div>
+    <button data-f="" aria-pressed="true">Tous les modules</button>
+    <button data-f="{{ include.filtre }}" aria-pressed="false">{{ include.filtre_nom }}</button>
+    <input id="prog-q" type="search" placeholder="{{ include.exemple }}" aria-label="Chercher une notion">
+</div>
+<div class="prog-corps" id="prog-corps">
+    <div class="prog-carte" id="prog-carte"></div>
+    <div class="prog-table" id="prog-table" tabindex="0" role="region" aria-label="Tableau de synthèse" hidden></div>
+    <div class="prog-comp" id="prog-comp" tabindex="0" role="region" aria-label="{{ include.competences_nom }}" hidden></div>
+    <div class="prog-comp" id="prog-rncp" tabindex="0" role="region" aria-label="Rattachement à la fiche RNCP" hidden></div>
+    <div class="prog-liste" id="prog-liste" hidden>
+        <div class="prog-filtres">
+            <select id="prog-fs" aria-label="{{ include.colonnes_nom }}">
+                <option value="">{{ include.colonnes_toutes }}</option>
+                {%- for colonne in include.colonnes %}
+                <option>{{ colonne.code }}</option>
+                {%- endfor %}
+            </select>
+            <select id="prog-fa" aria-label="Attendu">
+                <option value="">Socle et excellence</option>
+                <option value="1">Socle seulement</option>
+                <option value="0">Excellence seulement</option>
+            </select>
+            <p id="prog-nb" role="status"></p>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">Code</th>
+                    <th scope="col">Micro-compétence : l'étudiant sait…</th>
+                    <th scope="col">Critère de réussite</th>
+                    <th scope="col">Compétence et RNCP</th>
+                </tr>
+            </thead>
+            <tbody id="prog-l0"></tbody>
+        </table>
+    </div>
+    <section class="prog-fiche" id="prog-fiche" aria-live="polite" tabindex="-1"></section>
+</div>

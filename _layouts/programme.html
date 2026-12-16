@@ -1,0 +1,33 @@
+---
+layout: default
+---
+{%- comment -%}
+Page de programme en cinq vues (carte, tableau, compétences, micro-compétences, RNCP).
+`programme` (front matter) : « ue3 » ou « bandeau-ia ». Il choisit le gabarit
+(_includes/programme-*.html), les teintes (_programme.scss), le script (assets/js/) et les
+données, préparées par _plugins/programme.rb à partir de _data/.
+Le corps de la page s'affiche sous les vues.
+{%- endcomment -%}
+{%- assign cle = page.programme | replace: "-", "_" -%}
+{% include statut-page.html %}
+<div class="prog prog--{{ page.programme }}" id="programme" data-ue3="{{ '/ue3/' | relative_url }}">
+    {%- case page.programme %}
+    {%- when "ue3" %}
+    {% include programme-ue3.html %}
+    {%- when "bandeau-ia" %}
+    {% include programme-bandeau-ia.html %}
+    {%- endcase %}
+</div>
+<div class="content prog-texte">
+    {{ content }}
+</div>
+{%- if site.unpublished %}
+{%- case page.programme %}
+{%- when "ue3" %}
+{% include a-trancher-ue3.html %}
+{%- when "bandeau-ia" %}
+{% include a-trancher-bandeau-ia.html %}
+{%- endcase %}
+{%- endif %}
+<script type="application/json" id="programme-donnees">{{ site.data.programme[cle] }}</script>
+<script src="{{ '/assets/js/' | append: page.programme | append: '.js' | relative_url }}"></script>
